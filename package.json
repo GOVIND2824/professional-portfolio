@@ -1,0 +1,19 @@
+{
+  "name": "professional-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Computer Science & Mathematics portfolio with interactive case studies in AI, data analytics, software development and wireless networks. Built with HTML, CSS and JavaScript.",
+  "homepage": "https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/",
+  "author": "Govind Aggarwal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GOVIND2824/professional-portfolio.git"
+  },
+  "scripts": {
+    "test": "node scripts/verify.cjs",
+    "cards": "node scripts/cards.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

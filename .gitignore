@@ -1,0 +1,31 @@
+# Local tooling and temporary build products
+node_modules/
+.npm/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/
+*.tar.gz
+*.zip
+
+# Hosting, account and private contact configuration
+.openai/
+.env
+.env.*
+*.local.*
+*.pem
+*.key
+*.gs
+credentials*.json
+secrets*.json
+private/
+submissions/
+*.xlsx
+*.csv
+
+# Managed on the live portfolio
+dist/assets/Govind_Aggarwal_Resume.pdf
+dist/assets/govind-aggarwal.jpg
