@@ -1,8 +1,8 @@
 const assert=require('assert/strict'),fs=require('fs'),vm=require('vm');
-const js=file=>fs.readFileSync('dist/'+file,'utf8');
+const js=file=>fs.readFileSync('public/'+file,'utf8');
 const code=js("portfolio.js"),shell=js("index.html"), css=js("style.css"),imgs=new Set(),movies=new Set(),routes=new Set(),external=new Set();
 let n=0;
-const verifyFile=path=>{assert.ok(fs.existsSync('dist/'+path),path);if(path.endsWith('.webp'))imgs.add(path);if(path.endsWith('.mp4'))movies.add(path)};
+const verifyFile=path=>{assert.ok(fs.existsSync('public/'+path),path);if(path.endsWith('.webp'))imgs.add(path);if(path.endsWith('.mp4'))movies.add(path)};
 const check=html=>{
  n++;assert.ok(!(/undefined|\bNaN\b|\[object Object\]|\bTODO\b|\bLorem\b/.test(html)),html.slice(0,150));
  const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
@@ -10,7 +10,10 @@ const check=html=>{
  for(const [,path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
   if(path.startsWith('#')){if(/^#[A-Z]/.test(path))assert.ok(shell.includes('id="'+path.slice(1)+'"'),path);else routes.add(path)}
   else if(path.startsWith("https:")||path.startsWith('mailto:'))external.add(path);
-  else verifyFile(path);
+  else if(path==='/'||path==='/resume'||(/^\/[a-z0-9/-]+$/.test(path)&&!path.startsWith('//'))){
+    routes.add(path);
+    if(path!=='/resume')verifyFile(path==='/'?'index.html':path.slice(1)+'.html');
+  }else verifyFile(path);
  }
 };
 check(shell);for(const [,ref] of css.matchAll(/url\(([^)]+)\)/g))verifyFile(ref);
@@ -33,16 +36,19 @@ assert.equal(matchingAnswers('unknown-subject-xyz').items.length,0);
 assert.ok(trafficControls().includes('<label for="nodes">Sensors</label>'));
 assert.ok(trafficControls().includes('<label for="rate">Packets per sensor per second</label>'));
 location.search='?ignored=private';
-location.hash='#bogus';
+location.hash='#data-analytics/projects/cuesg';assert.equal(parseLocation().join(),'data,projects,energy');
+location.hash='';location.pathname='/work/cuesg.html';assert.equal(parseLocation().join(),'all,projects,energy');
+location.pathname='/focus/data-analytics.html';assert.equal(parseLocation().join(),'data,home,');
+location.pathname='/';
 assert.equal(shareAddress(),'https://portfolio.example/');
 for(night of [false,true])for(focusArea of Object.keys(areas)){
   for(section of Object.keys(nav)){
     for(const render of Object.values(panels))check(render()[1]);
-    location.hash=route();assert.equal(parseLocation().join(),[focusArea,section,''].join());
+    location.pathname=route();assert.equal(parseLocation().join(),[focusArea,section,''].join());
     check(({home:overview,projects,experience,research,skills:skillList,about,contact:contactPage})[section]());
   }
   section='home';
-  assert.equal(shareAddress(),'https://portfolio.example/'+(focusArea==='all'?'':'focus/'+paths[focusArea]+'.html'));
+  assert.equal(shareAddress(),'https://portfolio.example/'+(focusArea==='all'?'':paths[focusArea]));
   assert.ok(!recruiterSummary().includes('ignored=private'));
   for(selected=0;selected<3;selected++)for(inspect of [false,true])check(overview());
   inspect=false;selected=0;
@@ -50,9 +56,9 @@ for(night of [false,true])for(focusArea of Object.keys(areas)){
   section='home';
   if(focusArea!=='all')check(overview());
   for(section of ['projects','experience','skills'])for(article of order){
-    location.hash=projectUrl(article);
-    assert.equal(shareAddress().split('#')[0],'https://portfolio.example/work/'+slug[article]+'.html');
-    assert.equal(parseLocation().join(),[focusArea,section,article].join());check(caseStudy(article))
+    location.pathname=projectUrl(article);
+    assert.equal(shareAddress(),'https://portfolio.example/'+(focusArea==='all'?'':paths[focusArea]+'/')+'projects/'+slug[article]);
+    assert.equal(parseLocation().join(),[focusArea,'projects',article].join());check(caseStudy(article))
   }
   article='';
   for(comparisonJob=0;comparisonJob<3;comparisonJob++)for(sampleCV=0;sampleCV<3;sampleCV++)check(matcher());
@@ -83,25 +89,29 @@ for(const denied of [true,false]){
  if(!denied)assert.deepEqual(dataset,{larger:'on',contrast:'on',underline:'on',motion:'reduce'});
 }
 const base=new URL(shell.match(/rel="canonical" href="([^"]+)"/)[1]).origin;
-const entries=['index.html',...['work','focus'].flatMap(dir=>fs.readdirSync('dist/'+dir).map(file=>dir+'/'+file))];
-assert.equal(entries.length,18);
-assert.ok(js('enquiry.js').includes("const ENDPOINT = '';"));
-const pictures=new Set();
+const entries=fs.readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='404.html');
+assert.equal(entries.length,144);
+const live=Boolean(context.window.profileSettings.email);
+assert.equal(js('enquiry.js').includes("const ENDPOINT = '';"),!live);
+const pictures=new Set(),canonical=new Set();
+const {paths:interests,slug:articles}=context.window.portfolio;
 for(const entry of entries){
  const html=js(entry);
- assert.ok(html.includes("connect-src 'none'"));
+ assert.equal(html.includes("connect-src 'none'"),!live);
  assert.ok(!accented.test(html),entry);
  assert.ok(html.includes('>Resume</a>')&&html.includes('View resume, PDF in a new tab'));
  assert.ok(html.includes('data-panel="access"'));
- const [dir,stem]=entry.split('/');
- const key=stem?stem.replace('.html',''):'profile';
- const url=base+'/'+(stem?entry:'');
- const hash=stem?'#'+(dir==='work'?'projects/':'')+key:'#overview';
+ const path=entry==='index.html'?'/':'/'+entry.slice(0,-5);
+ const parts=path.split('/').filter(Boolean);
+ const area=Object.values(interests).includes(parts[0])?parts.shift():'';
+ const key=parts.length===2?parts[1]:area||'profile';
+ const url=base+(parts.length?'/'+parts.join('/'):path);
+ canonical.add(url);
  const card='/cards/'+key+'.jpg';
- const buf=fs.readFileSync('dist'+card);
+ const buf=fs.readFileSync('public'+card);
  assert.equal(buf.readUInt16BE(0),0xffd8);
- assert.ok(html.includes('rel="canonical" href="'+url+'"'));
- assert.ok(html.includes('name="portfolio-entry" content="'+hash+'"'));
+ assert.ok(html.includes('rel="canonical" href="'+url+'"'),entry);
+ assert.ok(html.includes('name="portfolio-entry" content="'+path+'"'));
  assert.ok(html.includes('property="og:url" content="'+url+'"'));
  assert.ok(html.includes('property="og:image" content="'+base+card+'"'));
  assert.ok(html.includes('name="twitter:image" content="'+base+card+'"'));
@@ -110,7 +120,47 @@ for(const entry of entries){
  assert.ok(!/check-connection|diagnostic\.js|\/qa\.html|localhost/.test(html));
  pictures.add(card);
 }
-assert.equal(pictures.size,18);
+assert.equal(pictures.size,18);assert.equal(canonical.size,24);
+for(const url of canonical)assert.ok(js('sitemap.xml').includes('<loc>'+url+'</loc>'));
+if(live){
+ assert.ok(fs.readFileSync('public/assets/Govind_Aggarwal_Resume.pdf').subarray(0,5).equals(Buffer.from('%PDF-')));
+ assert.ok(fs.readFileSync('public/assets/govind-aggarwal.jpg').readUInt16BE(0)===0xffd8);
+ assert.ok(js('_redirects').startsWith('/resume /assets/Govind_Aggarwal_Resume.pdf 200'));
+ const endpoint=js('enquiry.js').match(/const ENDPOINT = '([^']+)';/)[1];
+ assert.ok(shell.includes('connect-src '+endpoint+' https://script.googleusercontent.com;'));
+}
+// Check legacy links and make sure a refresh from a nested URL resolves on its own.
+const redirects=new Map();
+for(const rule of js('_redirects').trim().split('\n')){
+ const [from,to,status]=rule.split(' ');
+ assert.ok(!redirects.has(from),'Duplicate rule '+from);
+ assert.ok(['200','301','302'].includes(status));
+ redirects.set(from,to);
+}
+for(const article of Object.values(articles))for(const end of ['','.html'])
+ assert.equal(redirects.get('/work/'+article+end),'/projects/'+article);
+for(const interest of Object.values(interests).filter(Boolean))for(const end of ['','.html'])
+ assert.equal(redirects.get('/focus/'+interest+end),'/'+interest);
+for(const start of redirects.keys()){
+ const seen=new Set();
+ let target=start;
+ while(redirects.has(target)){
+  assert.ok(!seen.has(target),'Redirect cycle at '+target);
+  seen.add(target);target=redirects.get(target);
+ }
+ if(!live&&target===base+'/resume')continue;
+ assert.ok(target.startsWith('/')&&!target.startsWith('//'));
+ verifyFile(target==='/'?'index.html':target.slice(1)+(target.includes('.')?'':'.html'));
+}
+for(const file of [...entries,'404.html']){
+ for(const [,link] of js(file).matchAll(/(?:href|src|poster)="([^"]+)"/g)){
+  if(link.startsWith('#')||link.startsWith('mailto:')||link.startsWith('https://'))continue;
+  assert.ok(link.startsWith('/')&&!link.startsWith('//'),file+' has a relative asset '+link);
+ }
+}
+assert.ok(js('_headers').includes("frame-ancestors 'none'"));
+assert.ok(js('_headers').includes('X-Content-Type-Options: nosniff'));
+assert.ok(js('robots.txt').includes('Sitemap: '+base+'/sitemap.xml'));
 async function testAttachmentFilter(){
  const form=js('enquiry.js');
  const fileOK=vm.runInNewContext('(()=>{'+form.slice(form.indexOf('const formats='),form.indexOf('function forget()'))+'return fileOK})()');
@@ -126,4 +176,4 @@ async function testAttachmentFilter(){
   assert.equal(await fileOK(file(name,type,bytes.slice(0,4))),false);
  }
 }
-testAttachmentFilter().then(()=>console.log({renderChecks:n,images:imgs.size,movies:movies.size,links:external.size,paths:routes.size,socialCards:pictures.size,fileChecks:15})).catch(err=>{console.error(err);process.exitCode=1});
+testAttachmentFilter().then(()=>console.log({renderChecks:n,pages:entries.length,canonical:canonical.size,images:imgs.size,movies:movies.size,links:external.size,paths:routes.size,redirects:redirects.size,socialCards:pictures.size,fileChecks:15})).catch(err=>{console.error(err);process.exitCode=1});

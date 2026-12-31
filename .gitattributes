@@ -4,6 +4,3 @@
 *.mp4 binary
 *.woff binary
 dist/cards/* linguist-generated=true
-dist/work/*.html linguist-generated=true
-dist/focus/*.html linguist-generated=true
-dist/index.html linguist-generated=true

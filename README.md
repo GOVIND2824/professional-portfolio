@@ -39,7 +39,7 @@ Open [localhost on port 8000](http://127.0.0.1:8000/). Use sample details in the
 
 ## Check the source
 
-Run `node scripts/verify.cjs` from the repository root with Node.js 22 or newer. The checks cover navigation, rendering, sample interactions, accessibility settings, sharing metadata and file validation. They run without sending mail.
+Run `npm test` from the repository root. The checks cover navigation, rendering, sample interactions, accessibility settings, sharing metadata and file validation. They run without sending mail.
 
 | File | Purpose |
 | --- | --- |
@@ -48,12 +48,15 @@ Run `node scripts/verify.cjs` from the repository root with Node.js 22 or newer.
 | [dist/enquiry.js](dist/enquiry.js) | Enquiry fields, local preview, validation and the delivery client |
 | [dist/settings.js](dist/settings.js) | Availability and work preferences |
 | [scripts/layout.html](scripts/layout.html) | Shared page template |
-| [scripts/cards.cjs](scripts/cards.cjs) | Builds the home, interest and project pages with their share images |
+| [scripts/build.cjs](scripts/build.cjs) | Generates direct links, search metadata, the sitemap and Cloudflare routing rules |
+| [scripts/cards.cjs](scripts/cards.cjs) | Renders the 18 share images from exhibit covers |
 
-The generated pages and images are included. To regenerate them, install the optional `sharp` package with `npm install --no-save --no-package-lock sharp`, make DM Sans and Space Grotesk available to the system, then run `node scripts/cards.cjs`.
+The generated images are included. To regenerate them, install the optional `sharp` package with `npm install --no-save --no-package-lock sharp`, make DM Sans and Space Grotesk available to the system, then run `node scripts/cards.cjs`.
 
 ## Deployment and privacy
 
-This repository contains the public front end of the [live site](https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/). Its deployment is managed separately. The resume and portrait load from the live site so that old copies are kept out of Git history. The Google Apps Script configuration, private enquiry tracker and submitted messages are excluded.
+The Cloudflare Pages build uses `npm run build` and publishes only `public/`. The build creates 24 main URLs plus the views that remember a selected interest. Visitors can open or refresh each link directly.
+
+The production build verifies the resume, portrait and public contact configuration against fixed checksums before copying them from the previous release. For a fresh deployment, `PORTFOLIO_LOCAL_SOURCE` can point to an existing release directory or `PORTFOLIO_SOURCE` to its HTTPS origin. The ongoing build uses the live portfolio by default. The public source preview keeps submissions in the browser. Google account credentials, tracker contents and visitor messages are never part of the site build.
 
 [GitHub](https://github.com/GOVIND2824) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/govind-aggarwal-25a237288/) &nbsp; · &nbsp; [Other portfolio](https://govind-aggarwal.vercel.app/)

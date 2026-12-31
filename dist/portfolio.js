@@ -7,11 +7,10 @@ const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
 const content=$('#content'), view=$('#view'), picker=$('#picker'), choices=$('#interests'), choose=$('#choose');
 const heading=$('#heading'), backrow=$('#backrow'), menu=$('#menu'), sidebar=$('#sidebar');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), phone=matchMedia('(max-width: 700px)');
-const slug={energy:'cuesg',quality:'qualiflow-ai',network:'wireless-networks',community:'community-qa',dataquest:'dataquest',matcher:'resume-screener',galaxy:'graduation-galaxy',portfolio:'santoryu',forms:'invitations'};
-const paths={all:'',code:'software-development',ai:'ai-ml',data:'data-analytics',design:'ui-ux',net:'networks',math:'mathematics',security:'cybersecurity',test:'testing'};
+const {slug,paths}=window.portfolio;
 const labels={all:'Computer Science & Mathematics',code:'Software development',ai:'Artificial intelligence & machine learning',data:'Data analytics & visualisation',design:'User interface & experience design',security:'Cybersecurity & application security',net:'Computer networks & research',test:'Software testing & quality assurance',math:'Applied mathematics & research'};
 const links={energy:'https://github.com/GOVIND2824/cuesg',quality:'https://github.com/GOVIND2824/QualiFlow-AI',matcher:'https://github.com/GOVIND2824/ai-resume-screener',community:'https://govindstack-overflow-clone.netlify.app/',portfolio:'https://govind-aggarwal.vercel.app/'};
-const contact={live:'https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/#contact',github:'https://github.com/GOVIND2824',linkedin:'https://www.linkedin.com/in/govind-aggarwal-25a237288/'};
+const contact={live:'https://govind-aggarwal.pages.dev/contact',email:window.profileSettings.email||'',github:'https://github.com/GOVIND2824',linkedin:'https://www.linkedin.com/in/govind-aggarwal-25a237288/'};
 const keyOf=k=>({docs:'energy',app:'energy',lines:'network',qa:'matcher'})[k]||k;
 const unique=a=>[...new Set(a)];
 const icon=i=>`<svg class="icon" aria-hidden="true"><use href="#${i}"></use></svg>`;
@@ -27,24 +26,27 @@ let activeMedia=null,observeMedia=null,visible=true,swipe=null,pauseBlocked=fals
 let resultsView=0,energyView=0,emailView=0,periods=[2,1],coop=true,simFrame=0;
 let previousPage='',shareTimer=0,roleOpen=new Set(),detailsOpen=new Set();
 const theme=()=>night?'dark':'light';
-const picture=(k,small=false)=>`assets/${theme()}/${keyOf(k)}${small?'-small':''}.webp`;
+const picture=(k,small=false)=>`/assets/${theme()}/${keyOf(k)}${small?'-small':''}.webp`;
 const featured=()=>areas[focusArea][1];
 const sortedProjects=()=>unique([...featured().map(keyOf),...order]);
 const announce=text=>{$('#notice').textContent=text};
 function route(which=section,project='',f=focusArea){
-  const path=paths[f];
-  const parts=[path,which==='home'?(path?'':'overview'):which,project?slug[keyOf(project)]:''].filter(Boolean);
-  return '#'+parts.join('/');
+  // Only known sections, interests and projects contribute to a shareable path.
+  return '/'+[paths[f],project?'projects':which==='home'?'':which,project?slug[keyOf(project)]:''].filter(Boolean).join('/');
 }
 function parseLocation(){
-  const parts=location.hash.slice(1,129).split('/').filter(Boolean);
+  const legacy=location.hash?.slice(1);
+  const path=legacy&&/^[a-z0-9/-]{1,128}$/.test(legacy)&&legacy!=='content'?legacy:location.pathname;
+  const parts=(path||'/').replace(/\.html$/,'').split('/').filter(Boolean);
+  if(parts[0]==='work')parts[0]='projects';
+  if(parts[0]==='focus')parts.shift();
   const f=Object.keys(paths).find(k=>paths[k]&&paths[k]===parts[0])||'all';
   if(f!=='all')parts.shift();
   const s=Object.keys(nav).includes(parts[0])?parts[0]:'home';
   const a=order.find(k=>slug[k]===parts[1])||'';
-  return [f,s,a];
+  return [f,a?'projects':s,a];
 }
-function projectUrl(k,from=section){return route(from==='home'?'projects':from,keyOf(k))}
+function projectUrl(k){return route('projects',keyOf(k))}
 function updateChrome(){
   document.documentElement.dataset.theme=theme();
   $('meta[name=theme-color]').content=night?'#101c2b':'#f8fafb';
@@ -210,11 +212,7 @@ function statusText(){
   return settings.available?[settings.roles,settings.work,settings.relocation].join(' · '):'Currently unavailable for new roles';
 }
 function shareAddress(){
-  // Copy canonical entries only. Never include visitor query strings, arbitrary fragments or form inputs.
-  const base=location.origin;
-  if(article)return base+'/work/'+slug[article]+'.html'+(focusArea==='all'?'':route('projects',article));
-  if(section==='home')return base+(focusArea==='all'?'/':'/focus/'+paths[focusArea]+'.html');
-  return base+'/'+route();
+  return location.origin+route(section,article);
 }
 function contactBlurb(){
   return `<div class="open-block"><h3>${esc(settings.available?settings.roles:'Currently unavailable for new roles')}</h3><p>${esc(settings.location)}${settings.available?' · '+esc(settings.work)+' · '+esc(settings.relocation):''}</p></div>`;
@@ -229,16 +227,16 @@ function resetShare(){
 }
 async function copy(button,mail=false){
   const brief=button.dataset.copy==='summary';
-  const value=brief?recruiterSummary():mail?contact.live:shareAddress();
+  const value=brief?recruiterSummary():mail?(contact.email||contact.live):shareAddress();
 
   try{
     await navigator.clipboard.writeText(value);
-    const msg=mail?'Contact link copied':brief?'Summary copied':'Link copied';
+    const msg=mail?(contact.email?'Email copied':'Contact link copied'):brief?'Summary copied':'Link copied';
     if(brief){$('#panel-feedback').textContent=msg;return}
     if(!button.isConnected)return;
     button.innerHTML=icon('Check')+msg;announce(msg);
     clearTimeout(button.restoreCopy);
-    button.restoreCopy=setTimeout(()=>{if(mail)button.innerHTML=icon('Copy')+'Copy contact link';else resetShare()},2000);
+    button.restoreCopy=setTimeout(()=>{if(mail)button.innerHTML=icon('Copy')+(contact.email?'Copy email':'Copy contact link');else resetShare()},2000);
     if(!mail)shareTimer=button.restoreCopy;
   }catch{
     const control=brief?$('#brief-text'):mail?$('#copy-email'):$('#share input');
@@ -259,7 +257,7 @@ const askData=()=>[
  ['What recognition have you received?','My Power BI dashboard won first place at DataQuest. My team also presented CUESG at MSME Idea Hackathon 6.0.','Read about my background',route('about'),'power bi analytics hackathon achievements award leadership'],
  ['Where did you study?','I studied Computer Science and Mathematics at CHRIST University in Bengaluru, from July 2023 to December 2026.','About me',route('about'),'education degree college university background bengaluru qualification'],
  ['Which tools do you use?','I use Python for data analysis and machine learning, React and Node.js for web development, and Power BI for visualisation. The skills page connects each area to a project.','See my skills',route('skills'),'tools skills stack programming languages technologies'],
- ['How can I get your resume?','You can download my one-page resume as a PDF. It covers my experience, projects, education and technical skills.','Download resume','https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/assets/Govind_Aggarwal_Resume.pdf','cv pdf download resume get'],
+ ['How can I get your resume?','You can download my one-page resume as a PDF. It covers my experience, projects, education and technical skills.','Download resume','https://govind-aggarwal.pages.dev/resume','cv pdf download resume get'],
  ['How can I contact you?','Use the contact form to share a job description, request an interview or ask about a project. You can choose where I should reply.','Open contact form',route('contact'),'email linkedin github opportunity connect message reach phone interview']
 ];
 function matchingAnswers(query){
@@ -281,7 +279,7 @@ function matchingAnswers(query){
 }
 function searchAnswers(){
   const {items,filtered}=matchingAnswers($('#ask-filter').value);
-  $('#ask-results').innerHTML=items.map(({q,a,label,path},i)=>`<details ${i===0&&filtered?'open':''}><summary>${esc(q)}${icon('ChevronDown')}</summary><div><p>${esc(a)}</p><a class="plain" href="${path}" ${path.endsWith('.pdf')?outside:''}>${esc(label)}</a></div></details>`).join('')||'<p class="no-results">I haven’t covered that topic here. You can ask me directly.</p>';
+  $('#ask-results').innerHTML=items.map(({q,a,label,path},i)=>`<details ${i===0&&filtered?'open':''}><summary>${esc(q)}${icon('ChevronDown')}</summary><div><p>${esc(a)}</p><a class="plain" href="${path}" ${path.endsWith('/resume')?outside:''}>${esc(label)}</a></div></details>`).join('')||'<p class="no-results">I haven’t covered that topic here. You can ask me directly.</p>';
   $('#answer-count').textContent=items.length+(items.length===1?' answer':' answers');
 }
 const readingOptions=[
@@ -313,7 +311,7 @@ const panels={
   brief:()=>['Recruiter summary',`<p>A short introduction for sharing with your team.</p>
     <textarea readonly id="brief-text" rows="8" aria-label="Professional summary">${esc(recruiterSummary())}</textarea>
     <div class="row"><button type="button" class="primary" data-copy="summary">${icon('Copy')}Copy summary</button>
-    <a href="https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/assets/Govind_Aggarwal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="plain">${icon('Download')}Download resume</a></div>`],
+    <a href="https://govind-aggarwal.pages.dev/resume" target="_blank" rel="noopener noreferrer" class="plain">${icon('Download')}Download resume</a></div>`],
   ask:()=>['Ask Govind',`<p>Search my prepared answers. Your search stays in this browser.</p>
     <label class="ask-search">${icon('Search')}<input id="ask-filter" type="search" aria-label="Search prepared answers" placeholder="Try “internships” or “Power BI”" maxlength="100" autocomplete="off" spellcheck="false"></label>
     <div class="sr" id="answer-count" role="status"></div>
@@ -324,7 +322,7 @@ const panels={
     <p>Google Apps Script processes the details and files you submit. The full message goes to my Gmail account. I record the time, reference, subject category, organisation, role and follow-up details in a private Google Sheet.</p>
     <p>If you request a confirmation, the address you choose gets a short receipt. It contains no attachments or message text. Select “No response required” to skip email replies.</p>
     <h3>Abuse prevention</h3><p>The service uses a one-time form token and hashed address and request identifiers to limit repeat submissions. Old entries are cleared on a later submission after 24 hours.</p>
-    <h3>Questions or removal</h3><p>Please avoid sensitive documents. To ask about your data or request removal, use <a href="${contact.live}">my live contact form</a> with your reference. External sites have their own privacy policies.</p>`]
+    <h3>Questions or removal</h3><p>Please avoid sensitive documents. To ask about your data or request removal, ${contact.email?`email <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:`use <a href="${contact.live}">the live contact form</a>`} with your reference. External sites have their own privacy policies.</p>`]
 };
 function openPanel(name,source){
   if(!Object.hasOwn(panels,name))return;
@@ -417,7 +415,7 @@ function setupFilm(){
 function film(k){
   return `<div class="film">
     <img src="${picture(k)}" fetchpriority="high" alt="${exhibits[k][4]}">
-    <video muted loop playsinline ${pause?'preload="none"':'autoplay preload="auto"'} src="assets/${theme()}/${k}.mp4" aria-hidden="true"></video>
+    <video muted loop playsinline ${pause?'preload="none"':'autoplay preload="auto"'} src="/assets/${theme()}/${k}.mp4" aria-hidden="true"></video>
     <div class="edition" aria-hidden="true"><small>Exhibit</small><span><b>0${selected+1}</b>03</span></div>
     <button class="motion" type="button" data-act="motion">${playLabel('exhibit',pause)}</button>
   </div>`;
@@ -699,7 +697,7 @@ function about(){
   const evidence={code:'community',ai:'energy',data:'dataquest',design:'app',security:'galaxy',net:'network',math:'network',test:'qa'}[focusArea];
   return `<article class="about">
     <div class="intro personal">
-      <div class="portrait"><img src="https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/assets/govind-aggarwal.jpg" referrerpolicy="no-referrer" width="960" height="1280" alt="Govind Aggarwal" decoding="async"></div>
+      <div class="portrait"><img src="https://govind-aggarwal.pages.dev/assets/govind-aggarwal.jpg" referrerpolicy="no-referrer" width="960" height="1280" alt="Govind Aggarwal" decoding="async"></div>
       <h2>Govind Aggarwal</h2>
       <p>I studied Computer Science and Mathematics at CHRIST University in Bengaluru. I like building tools that help people check what they’re seeing.</p>
       <p>${highlights[focusArea]}</p>
@@ -718,18 +716,20 @@ function about(){
 }
 function contactPage(){
   return `<section class="contact">
-    <p>Have a role in mind or a question about my work? Use the live contact form to reach me. This local example only previews your message.</p>
+    <p>Have a role in mind or a question about my work? ${contact.email?'Share the details below or email me directly.':'This local example only previews your message. Use the live form to contact me.'}</p>
     ${contactBlurb()}
     <div id="contact-form"></div>
     <button class="plain" type="button" data-panel="privacy">How I handle your details</button>
     <div class="connect">
-      <div><div><span class="overline">Contact</span><a href="${contact.live}" ${outside}>Open live contact form</a></div><button data-act="email" class="plain">${icon('Copy')}Copy contact link</button></div>
-      <input id="copy-email" type="text" readonly hidden aria-label="Live contact page">
+      <div><div><span class="overline">${contact.email?'Email':'Contact'}</span>
+        ${contact.email?`<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:external(contact.live,'Open live contact form')}</div>
+        <button data-act="email" class="plain">${icon('Copy')}${contact.email?'Copy email':'Copy contact link'}</button></div>
+      <input id="copy-email" type="text" readonly hidden aria-label="${contact.email?'Email address':'Live contact page'}">
       <div><div><span class="overline">LinkedIn</span>${external(contact.linkedin,'Govind Aggarwal','profile')}</div></div>
       <div><div><span class="overline">GitHub</span>${external(contact.github,'GOVIND2824','profile')}</div></div>
     </div>
 
-    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/assets/Govind_Aggarwal_Resume.pdf">${icon('Download')}Download resume</a>
+    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://govind-aggarwal.pages.dev/resume">${icon('Download')}Download resume</a>
   </section>`;
 }
 
@@ -765,6 +765,7 @@ function navigate(){
   }
   const prev=previousPage;
   previousPage=route(s,a);
+  if(location.pathname!==previousPage||location.search||location.hash)history.replaceState(history.state,'',previousPage);
   setPicker(false);setMenu(false);updateChrome();renderView();
   if(prev){
     if(keepPanel){choose.focus({preventScroll:true});announce(`${areas[f][0]}. ${heading.textContent} updated.`)}
@@ -797,16 +798,19 @@ function handleLink(e,el){
     e.preventDefault();content.focus();content.scrollIntoView();return;
   }
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  const hash=el.getAttribute('href');
-  if(!hash||!hash.startsWith('#'))return;
+  const path=el.getAttribute('href');
+  if(!path||!/^\/[a-z0-9/-]*$/.test(path)||path.startsWith('//')||path==='/resume'||el.target||el.hasAttribute('download'))return;
+  e.preventDefault();
   setMenu(false);setPicker(false);
-  if(el.hasAttribute('data-project'))projectOrigin=section;
-  if(el.hasAttribute('data-study'))projectOrigin=origin;
-  if(hash===location.hash){
-    e.preventDefault();projectOrigin=null;
+  projectOrigin=el.hasAttribute('data-project')?section:el.hasAttribute('data-study')?origin:null;
+  if(path===location.pathname){
+    projectOrigin=null;
     if(el.hasAttribute('data-interest'))choose.focus();
     else{window.scrollTo(0,0);content.focus({preventScroll:true})}
+    return;
   }
+  history.pushState(projectOrigin?{origin:projectOrigin}:null,'',path);
+  navigate();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');
@@ -911,7 +915,7 @@ view.addEventListener('pointerup',e=>{
   const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
   if(!article&&section==='home'&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.8)showExhibit(selected+(dx<0?1:-1));
 });
-window.addEventListener('hashchange',navigate);
+window.addEventListener('popstate',navigate);
 window.addEventListener('resize',()=>{if($('#sensor-canvas'))startDiagram()});
 phone.addEventListener('change',()=>{setMenu(false);setPicker(false)});
 document.addEventListener('visibilitychange',updateMotion);

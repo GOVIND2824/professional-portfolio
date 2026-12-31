@@ -29,3 +29,7 @@ submissions/
 # Managed on the live portfolio
 dist/assets/Govind_Aggarwal_Resume.pdf
 dist/assets/govind-aggarwal.jpg
+
+# Generated deployment, contact configuration and personal assets
+/public/
+/.wrangler/

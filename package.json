@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "My Computer Science & Mathematics portfolio with interactive case studies in AI, data analytics, software development and wireless networks. Built with HTML, CSS and JavaScript.",
-  "homepage": "https://govind-aggarwal-portfolio.surprisingbetta512.chatgpt.site/",
+  "homepage": "https://govind-aggarwal.pages.dev/",
   "author": "Govind Aggarwal",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GOVIND2824/professional-portfolio.git"
   },
   "scripts": {
-    "test": "node scripts/verify.cjs",
+    "build": "node scripts/build.cjs --live && node scripts/verify.cjs",
+    "test": "node scripts/build.cjs && node scripts/verify.cjs",
+    "start": "node scripts/serve.cjs",
     "cards": "node scripts/cards.cjs"
   },
   "engines": {

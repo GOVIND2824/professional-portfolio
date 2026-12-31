@@ -660,3 +660,7 @@ window.portfolio = {
     ]
   }
 };
+
+// Shared by the static page generator and the browser.
+window.portfolio.slug={energy:'cuesg',quality:'qualiflow-ai',network:'wireless-networks',community:'community-qa',dataquest:'dataquest',matcher:'resume-screener',galaxy:'graduation-galaxy',portfolio:'santoryu',forms:'invitations'};
+window.portfolio.paths={all:'',code:'software-development',ai:'ai-ml',data:'data-analytics',design:'ui-ux',net:'networks',math:'mathematics',security:'cybersecurity',test:'testing'};
