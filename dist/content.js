@@ -87,131 +87,144 @@ window.portfolio = {
       "title": "CUESG",
       "topic": "Energy analytics",
       "context": "Green Computing Foundation  ·  AI internship",
-      "summary": "I built a dashboard that flags unusual energy readings so reviewers can check them against the original bills.",
-      "problem": "A monthly electricity figure can look plausible even when it differs from the bill. The reporting team needed a way to find readings worth checking.",
-      "action": "In a team of four, I built a dashboard for monthly energy use. I used optical character recognition to read scanned bills and trained an anomaly detection model to highlight unusual readings.",
-      "result": "A reviewer can compare a flagged entry with the original bill before including it in an environmental report.",
-      "tools": "Python · Streamlit · scikit-learn · Tesseract"
+      "summary": "CUESG helps reporting teams verify energy data. I built a dashboard that flags unusual readings and compares monthly figures with scanned utility bills.",
+      "problem": "A monthly reading can be unusual even when it matches the bill. Reporting teams need to distinguish changes in consumption from data entry errors.",
+      "action": "I combined optical character recognition, anomaly detection and a Streamlit dashboard to review monthly readings by building.",
+      "result": "Reviewers can check discrepancies against the source document before preparing an environmental report.",
+      "tools": "Python · Streamlit · scikit-learn · Tesseract",
+      "caption": "Electricity bill verification for environmental reporting"
     },
     "quality": {
       "title": "QualiFlow AI",
       "topic": "Complaint triage",
       "context": "Technical assessment",
-      "summary": "I built a tool that helps reviewers check AI-generated complaint records against the original email.",
-      "problem": "The same information can arrive in an email, a text file or a PDF. Reviewers need to see the relevant details together.",
-      "action": "I built a workflow that extracts the complaint details, suggests a risk level and lists possible causes. I connected a React interface to the workflow through FastAPI.",
-      "result": "Reviewers can inspect the suggestions alongside the original complaint and make the final decision.",
-      "tools": "React · FastAPI · LangGraph"
+      "summary": "QualiFlow AI turns pharmaceutical complaints into editable records. Reviewers can verify batch numbers, quantities and suggested risk levels against the source.",
+      "problem": "Batch codes, quantities and packaging details can be difficult to distinguish in a complaint submitted by email or PDF.",
+      "action": "I connected a React interface to a FastAPI and LangGraph workflow that extracts key details and suggests a risk level and possible causes.",
+      "result": "Quality analysts can correct the extracted fields, review the proposed classification and trace changes to the record.",
+      "tools": "React · FastAPI · LangGraph",
+      "caption": "Verification of AI-generated pharmaceutical complaint reports"
     },
     "network": {
       "title": "Network research",
       "topic": "Congestion control",
       "context": "Simulation study",
-      "summary": "I simulated how wireless sensors share bandwidth and measured the cost of making access fairer.",
-      "problem": "When several devices transmit at once, reducing congestion can still leave some devices with very little bandwidth.",
-      "action": "I modelled wireless sensor networks in Python and compared cooperative and competitive strategies. I measured throughput and used Jain’s fairness index to compare how bandwidth was shared.",
-      "result": "The simulations let me compare how much data got through with how evenly the network distributed capacity.",
-      "tools": "Python · SimPy · NetworkX"
+      "summary": "I simulated how wireless sensors share bandwidth. Cooperation improved fairness and reduced buffer use, while throughput fell by 5.6 packets per second.",
+      "problem": "Total throughput can conceal differences in access to a shared channel.",
+      "action": "I compared independent and cooperative transmission strategies using Python, SimPy and NetworkX.",
+      "result": "In the simulations, the cooperative strategy raised Jain’s fairness index from 0.61 to 0.79 and reduced average buffer use by 8.6 percentage points.",
+      "tools": "Python · SimPy · NetworkX",
+      "caption": "Bandwidth allocation in wireless sensor networks"
     },
     "community": {
       "title": "Community Q&A",
       "topic": "Full-stack development",
       "context": "NullClass EdTech  ·  Web development internship",
-      "summary": "I built a Stack Overflow clone where people can search questions, post answers and vote.",
-      "problem": "A question, its answers and the votes on each post need to stay consistent across user accounts.",
-      "action": "I connected a React interface to ten Express routes for sign-in, profiles, questions, answers and votes. MongoDB stores posts and links them to their authors.",
-      "result": "Users can sign in, find relevant posts and contribute answers under their own profiles.",
-      "tools": "React · Node.js · Express · MongoDB · JWT"
+      "summary": "At NullClass EdTech, I developed a full-stack Q&A platform where users can search technical questions, contribute answers and vote on posts.",
+      "problem": "A discussion can involve several contributors. Each answer needs to remain linked to the right question and author, and votes must be associated with signed-in users.",
+      "action": "I built the React interface and connected it to ten REST API routes in Node.js and Express. I used JSON Web Tokens for authentication and MongoDB to store profiles, posts and votes.",
+      "result": "The deployed application supports the full discussion process, from finding an existing question to publishing an answer and voting on contributions.",
+      "tools": "React · Node.js · Express · MongoDB · JWT",
+      "caption": "A Stack Overflow clone for technical discussions"
     },
     "portfolio": {
       "title": "Santoryu",
       "topic": "Interactive portfolio",
       "context": "Independent project",
-      "summary": "I designed and built an interactive portfolio with a 3D introduction, narration and keyboard navigation.",
-      "problem": "Visitors need to be able to explore the portfolio even when they prefer less motion.",
-      "action": "I built a 3D scene in Three.js and added keyboard controls, a reduced-motion option and an illustrated alternative.",
-      "result": "The same work can be explored with different levels of motion.",
-      "tools": "Next.js · TypeScript · Three.js"
+      "summary": "Santoryu is my interactive portfolio. A narrated 3D character guides visitors through chapters on my background, technical projects and experience.",
+      "problem": "A guided introduction can help visitors understand the connections between projects. Recruiters may prefer to open a specific case study immediately. I designed Santoryu to support both ways of exploring my work.",
+      "action": "I built the portfolio with Next.js, TypeScript and Three.js. As visitors move between chapters, the camera and character change position within a single 3D scene. I synchronised the character’s facial movements with recorded narration and added keyboard navigation.",
+      "result": "Visitors can skip the introduction, browse individual chapters or use Ask Govind to find answers about my work. Reduced motion and an illustrated alternative keep the content accessible without the 3D sequence.",
+      "tools": "Next.js · TypeScript · Three.js",
+      "caption": "A narrated 3D tour of my background and technical projects"
     },
     "galaxy": {
       "title": "Graduation Galaxy",
       "topic": "Private web pages",
       "context": "Independent project",
-      "summary": "I built six personalised graduation pages with a separate riddle and encrypted content for each recipient.",
-      "problem": "Each recipient needed a personal page without revealing the messages intended for everyone else.",
-      "action": "I designed a riddle for each page and encrypted the personal content using AES-GCM.",
-      "result": "Each recipient could solve a personal riddle to reveal their page. The original messages remain private.",
-      "tools": "JavaScript · Canvas · AES-GCM"
+      "summary": "Graduation Galaxy is a collection of six interactive graduation pages. Each recipient solves a personal riddle to reveal a message written for them.",
+      "problem": "I wanted each graduate to have an individual experience while keeping the other recipients’ messages private.",
+      "action": "I designed six riddles, built the visual experience with JavaScript and Canvas, and encrypted each message separately using AES-GCM.",
+      "result": "Each recipient could reveal their own graduation message. The public exhibit illustrates the six pages without displaying any personal messages.",
+      "tools": "JavaScript · Canvas · AES-GCM",
+      "caption": "Six personalised graduation messages with individual access"
     },
     "matcher": {
       "title": "Resume screener",
       "topic": "Skill matching",
       "context": "Technical assessment",
-      "summary": "I built a tool to compare a resume with a job description and highlight missing skills.",
-      "problem": "It can be hard to compare skills across resumes that use different layouts.",
-      "action": "I built a Python tool that extracts text from a resume, compares it with a job description and highlights missing skills. I reviewed the output across five fields.",
-      "result": "I tested seven resumes and checked how the tool identified skill gaps. The sample is too small to establish how well it works across applicants.",
-      "tools": "Python · Streamlit · pypdf"
+      "summary": "I developed a Python application that compares a resume with a job description and identifies which required skills appear in the document.",
+      "problem": "Resume formats vary widely. A reviewer needs to know which requirements are supported by the text and which need further clarification.",
+      "action": "I used pypdf to extract resume text and Streamlit to present matches alongside the job requirements. I manually checked seven resumes across five evaluation fields against the original documents.",
+      "result": "The comparison shows which requirements are explicitly documented and which warrant follow-up. An unlisted skill may still be part of a candidate’s experience. Seven test documents are insufficient to estimate accuracy across applicants.",
+      "tools": "Python · Streamlit · pypdf",
+      "caption": "Resume analysis against the requirements of a specific role"
     },
     "dataquest": {
       "title": "DataQuest",
       "topic": "Power BI dashboard",
       "context": "Xactitude 2025  ·  Kristu Jayanti College",
-      "summary": "I won first place at DataQuest with a Power BI dashboard that let people explore the competition dataset.",
-      "problem": "The challenge was to turn the supplied data into a dashboard that people could explore.",
-      "action": "I used Power BI to organise the data into views that make comparisons easy to follow.",
-      "result": "My dashboard won first place at DataQuest.",
-      "tools": "Power BI · Data visualisation"
+      "summary": "I created an interactive Power BI dashboard for DataQuest at Xactitude 2025. It earned first place in the data visualisation competition.",
+      "problem": "Participants received a common dataset and had to design a dashboard that made comparisons easy to interpret.",
+      "action": "I organised the Power BI report into related views so a viewer could start with an overview and examine individual comparisons in more detail.",
+      "result": "My entry won first place at DataQuest, hosted by Kristu Jayanti College.",
+      "tools": "Power BI · Data visualisation",
+      "caption": "First place in the DataQuest dashboard competition"
     },
     "forms": {
       "title": "Wedding invitations",
       "topic": "Event invitations",
       "context": "Independent project",
-      "summary": "I designed two responsive wedding invitations with custom monograms and event navigation.",
-      "problem": "Guests needed to find the right event quickly on a phone.",
-      "action": "I designed a monogram and invitation artwork in Canva, then built two responsive sites with animated introductions and direct navigation to each event.",
-      "result": "Guests can move directly to the section for the event they plan to attend.",
-      "tools": "Responsive design · Canva"
+      "summary": "I designed two wedding websites with distinct visual identities and direct links to each event, so guests can find the details they need on any screen.",
+      "problem": "Guests attending different events needed a quick way to find the information relevant to their plans, particularly on a phone.",
+      "action": "I created custom monograms and artwork in Canva, then built responsive layouts with animated introductions and direct navigation to each event.",
+      "result": "Guests can return directly to a specific event without scrolling through the full itinerary.",
+      "tools": "Responsive design · Canva",
+      "caption": "Two responsive invitations with direct links to each event"
     },
     "docs": {
       "title": "CUESG",
       "topic": "Bill validation",
       "context": "Green Computing Foundation  ·  AI internship",
-      "summary": "I compared readings extracted from scanned utility bills with reported values and flagged mismatches for review.",
+      "summary": "I used Tesseract to extract readings from scanned bills and compare them with reported figures, flagging discrepancies for manual review.",
       "problem": "Values in a monthly report can differ from the source document.",
       "action": "I used Tesseract to read utility bills and compared those readings with the reported values.",
       "result": "The dashboard flags mismatches for manual review.",
-      "tools": "Python · Tesseract"
+      "tools": "Python · Tesseract",
+      "caption": "Source verification for monthly utility readings"
     },
     "app": {
       "title": "CUESG",
       "topic": "Dashboard design",
       "context": "Green Computing Foundation  ·  AI internship",
-      "summary": "I designed a dashboard that helps reviewers follow an unusual reading back to the original bill.",
+      "summary": "I designed the CUESG dashboard so reviewers can select a building, identify an unusual month and inspect the corresponding utility bill.",
       "problem": "The team needed a way to move from a building’s overall energy trend to an individual bill.",
       "action": "I designed views for selecting a building, exploring monthly readings and reviewing anomalies.",
       "result": "Reviewers can see which readings need attention and check them against the source.",
-      "tools": "Streamlit · UI design"
+      "tools": "Streamlit · UI design",
+      "caption": "From building trends to individual utility bills"
     },
     "lines": {
       "title": "Network research",
       "topic": "Bandwidth sharing",
       "context": "Simulation study",
-      "summary": "I used game theory to study how competing devices share a limited amount of bandwidth.",
+      "summary": "I applied game theory to compare how individual and cooperative transmission decisions affect bandwidth allocation across wireless sensors.",
       "problem": "A high total throughput can hide unequal access to bandwidth.",
       "action": "I compared cooperative and non-cooperative approaches in simulated wireless networks.",
       "result": "I measured throughput and Jain’s fairness index together to examine the trade-off.",
-      "tools": "Game theory · Python"
+      "tools": "Game theory · Python",
+      "caption": "A game theory study of competing transmission strategies"
     },
     "qa": {
       "title": "Resume screener",
       "topic": "Software testing",
       "context": "Technical assessment",
-      "summary": "I tested a resume screener on seven resumes and checked how it matched each one to a job description.",
+      "summary": "I evaluated a resume screening tool on seven documents, checking five fields in each result against the original resume and job requirements.",
       "problem": "A skill can be missed when the same information appears in a different part of a resume.",
       "action": "I ran seven resumes through the matcher and reviewed the comparisons across five fields.",
       "result": "I checked the listed matches and gaps against the source documents.",
-      "tools": "Python · Streamlit"
+      "tools": "Python · Streamlit",
+      "caption": "Manual validation across seven resumes"
     }
   },
   "order": [
@@ -275,30 +288,30 @@ window.portfolio = {
       "to": "2026-03",
       "project": "CUESG",
       "intro": {
-        "all": "I worked with three teammates on CUESG. My code flags unusual energy use and checks readings against scanned bills.",
-        "code": "I connected a Streamlit dashboard to Python routines that read utility bills and flag unusual energy readings.",
-        "ai": "I used Tesseract to read scanned bills and trained a model to flag unusual energy use for review.",
-        "data": "I built a dashboard that lets reviewers spot a spike in electricity use and check that month’s bill.",
-        "design": "I designed dashboard views that take a reviewer from a building’s monthly energy trend to the bill behind an unusual reading.",
-        "test": "I compared readings from scanned bills with the values in the dataset and flagged mismatches for review.",
-        "math": "I worked on anomaly detection for monthly energy data, helping reviewers identify readings that stood out from the pattern."
+        "all": "As part of a four-person team, I developed features for CUESG, an environmental reporting system. My work focused on validating utility bills, identifying unusual consumption and presenting the results to reviewers.",
+        "code": "I integrated a Streamlit dashboard with Python services for utility bill verification and anomaly detection. Reviewers can investigate a flagged entry alongside the original bill.",
+        "ai": "I used Tesseract to extract readings from scanned bills and trained an Isolation Forest model to identify unusual patterns in monthly energy consumption.",
+        "data": "I built a dashboard for comparing monthly electricity use by building. Reviewers can trace an unexpected change to the original bill before including it in a report.",
+        "design": "I designed a review process that connects building-level consumption trends to individual bills. Reviewers can investigate a specific month without losing sight of the annual pattern.",
+        "test": "I compared readings extracted from utility bills with reported figures and flagged discrepancies for manual verification.",
+        "math": "I analysed monthly energy consumption and used anomaly detection to identify readings that departed from the usual pattern for a building."
       },
       "details": {
         "bills": [
-          "Bill validation",
-          "I used Tesseract to read scanned bills and compared the readings with the reported figures."
+          "Bill verification",
+          "I used Tesseract to extract readings from scanned utility bills and checked them against the submitted figures."
         ],
         "model": [
           "Anomaly detection",
-          "I trained a model in Python with scikit-learn to flag unusual monthly readings for review."
+          "I trained an Isolation Forest model in scikit-learn to identify unusual monthly consumption patterns."
         ],
         "interface": [
           "Dashboard design",
-          "In the Streamlit views I designed, reviewers can select a building and compare its energy use month by month."
+          "I organised the Streamlit dashboard around building selection, monthly comparisons and review of flagged readings."
         ],
         "chat": [
-          "Data questions",
-          "I built a chatbot that answered questions using the uploaded dataset and bills."
+          "Document-based assistance",
+          "I built a chatbot that answers questions using only the uploaded dataset and supporting bills."
         ]
       },
       "display": {
@@ -341,28 +354,28 @@ window.portfolio = {
       "to": "2024-07",
       "project": "Community Q&A",
       "intro": {
-        "all": "I built a Q&A app where people can post answers and vote. The React interface connects to 10 API routes.",
-        "code": "I built a full-stack Q&A app with React and 10 Express API routes for sign-in, profiles, posts and voting.",
-        "design": "I built the React screens people use to browse questions, post answers, vote and view profiles.",
-        "security": "I implemented sign-in with JSON Web Tokens and linked questions, answers and votes to user accounts.",
-        "net": "I connected a React client to a Node.js server through 10 REST API routes for accounts, posts and votes."
+        "all": "I developed a full-stack question-and-answer platform modelled on Stack Overflow. The application supports account management, question search, answers and voting.",
+        "code": "I built a React application backed by ten Express API routes and a MongoDB database. Users can manage profiles, search technical questions, contribute answers and vote.",
+        "design": "I designed and implemented React interfaces for finding technical questions, contributing answers, voting and reviewing author profiles.",
+        "security": "I implemented token-based authentication and associated each question, answer and vote with the corresponding user account.",
+        "net": "I connected a React client to a Node.js server through ten REST API routes for account management, questions, answers and voting."
       },
       "details": {
         "api": [
-          "API design",
-          "I connected the question and answer forms in React to REST endpoints I wrote in Express on Node.js."
+          "API development",
+          "I implemented ten REST API routes in Express to handle accounts, questions, answers and voting."
         ],
         "auth": [
           "Authentication",
-          "The app uses JSON Web Tokens (JWTs) to identify signed-in users when they post or vote."
+          "I used JSON Web Tokens to identify signed-in users when they submitted content or voted."
         ],
         "interface": [
           "User interface",
-          "I built the React views for browsing questions, writing answers and voting on posts."
+          "I built React views for searching questions, reading discussions and submitting answers."
         ],
         "storage": [
-          "Data storage",
-          "In MongoDB, I linked each answer to its question and to the user who wrote it."
+          "Data modelling",
+          "I linked each answer in MongoDB to its parent question and the profile of its author."
         ]
       },
       "display": {
@@ -388,7 +401,7 @@ window.portfolio = {
     "energy": {
       "kind": "AI & data analytics",
       "title": "CUESG",
-      "lead": "I built a dashboard that flags unusual energy readings and helps reviewers compare them with the original utility bill.",
+      "lead": "CUESG helps teams validate monthly energy data before preparing environmental reports. I developed the dashboard and the checks that help reviewers distinguish unusual consumption from a reporting error.",
       "credit": "AI Intern · Green Computing Foundation · Team of four",
       "figure": "Monthly consumption",
       "views": [
@@ -401,38 +414,38 @@ window.portfolio = {
           "Bengaluru",
           "kWh",
           200000,
-          "The March spike was deliberately built into the demo. A reviewer can check the bill before deciding whether the reading needs correction."
+          "The sample includes a March spike. Compare the reported figure with the electricity bill to determine whether the entry needs correction."
         ],
         [
           "BLD-MUM-002",
           "Mumbai",
           "L",
           1200,
-          "Diesel use peaked in February. The next step is to check the entry against the source record before drawing conclusions."
+          "Diesel consumption peaked in February. Check the source record to establish whether the change reflects actual usage."
         ]
       ],
       "sections": [
         [
           "My contribution",
-          "I worked on anomaly detection, bill verification, the dashboard and a chatbot that answers questions about the uploaded records. Our four-person team brought those features together in CUESG."
+          "As part of a four-person team, I built a Streamlit dashboard for comparing energy use across months. I also developed bill verification and anomaly detection features, along with a chatbot that answers questions using the uploaded records."
         ],
         [
           "How the checks work",
-          "A bill can match a report and still contain an unusual reading. The two checks answer different questions.",
+          "The system checks for two distinct issues. A mismatch may indicate a reporting error, while a verified reading can still represent an unusual change in consumption.",
           [
-            "Read the utility bill using optical character recognition and compare the reading with the reported value.",
-            "Use Isolation Forest to flag patterns that look unusual in the building’s data.",
-            "Show the flagged reading in context so a reviewer can investigate before reporting."
+            "Extract readings from scanned bills with Tesseract and compare them with the submitted figures.",
+            "Use Isolation Forest to identify readings that depart from the building’s consumption patterns.",
+            "Display flagged entries alongside the monthly trend and the source bill for review."
           ],
-          "Python · Streamlit · pandas · scikit-learn"
+          "Python · Streamlit · pandas · scikit-learn · Tesseract"
         ],
         [
-          "Outcome and limits",
-          "Reviewers can investigate a reading before it enters the environmental report. The sample data demonstrates that workflow. Measuring savings would require a live deployment."
+          "Outcome and limitations",
+          "Reviewers can investigate discrepancies before including a figure in an environmental report. The example uses illustrative data, so it cannot establish cost savings or a reduction in review time."
         ],
         [
-          "What I’d test next",
-          "I’d measure how often the system flags a genuine discrepancy and how much review time it adds for valid but unusual bills."
+          "Further evaluation",
+          "I would measure how many flagged readings correspond to confirmed discrepancies and how much time reviewers spend investigating valid exceptions."
         ]
       ],
       "resource": "Public project · CUESG",
@@ -441,9 +454,9 @@ window.portfolio = {
     "quality": {
       "kind": "UI/UX & software development",
       "title": "QualiFlow AI",
-      "lead": "I designed an editable review flow so a quality analyst can check an AI-generated complaint record against the original email before saving it.",
+      "lead": "QualiFlow AI helps quality analysts review pharmaceutical complaints. I designed the interface so analysts can compare extracted information with the original complaint, correct errors and assess the suggested risk level before saving a record.",
       "credit": "Technical assessment · Interface design and full-stack development",
-      "figure": "Checking the source",
+      "figure": "Source verification",
       "views": [
         "Batch",
         "Quantity",
@@ -453,44 +466,44 @@ window.portfolio = {
         [
           "Batch number",
           "MTF240611",
-          "Copy the identifier exactly.",
-          "A reviewer can compare the batch code character by character and correct it before saving."
+          "Batch identification",
+          "Compare the extracted batch code with the original email. A single incorrect character could link the complaint to the wrong batch."
         ],
         [
           "Quantity affected",
           "18 tablets",
-          "The unit matters.",
-          "The email mentions both tablets and packs. Keeping the unit with the quantity helps the reviewer distinguish them."
+          "Quantity and unit",
+          "The email refers to both tablets and packs. The affected quantity is measured in tablets, so the record must retain that unit."
         ],
         [
           "Packaging detail",
           "3 blister packs",
-          "Context for the reviewer.",
-          "The pack count describes where the damage appeared. It belongs in the complaint details alongside the affected quantity."
+          "Packaging details",
+          "The number of blister packs describes the packaging involved. Recording this separately preserves the distinction between packs and affected tablets."
         ]
       ],
       "sections": [
         [
-          "The design decision",
-          "A polished summary can make an incorrect detail easy to overlook. I kept the proposed fields editable and the original text available for review."
+          "Design rationale",
+          "A summary can read naturally even when it contains an incorrect batch number or unit. I placed the original complaint alongside editable fields so analysts can verify each detail in context."
         ],
         [
           "From intake to review",
-          "The person reviewing the complaint makes the final decision.",
+          "I connected the React interface to a FastAPI service that uses LangGraph to organise the review process.",
           [
-            "Accept a PDF, email, text file or pasted complaint.",
-            "Prepare an editable record and suggest a risk level and possible causes.",
-            "Let the reviewer correct the record, save it and inspect its change history."
+            "Accept a complaint by email, PDF, text file or pasted text.",
+            "Extract the relevant details and propose a risk level and potential causes.",
+            "Allow an analyst to amend the record, save the reviewed version and inspect its revision history."
           ],
           "React · Redux · FastAPI · LangGraph"
         ],
         [
-          "Outcome and limits",
-          "The reviewer can correct a record and see how it changed. This sample demonstrates the review process. Measuring extraction accuracy would require a larger set of labelled complaints."
+          "Outcome and limitations",
+          "Analysts retain responsibility for the final classification. This example demonstrates how they can review and correct a record. Estimating extraction accuracy would require a larger set of labelled complaints."
         ],
         [
-          "What I’d test next",
-          "I’d observe whether reviewers catch a wrong batch code or unit faster when the matching source text is highlighted."
+          "Further evaluation",
+          "I would compare review time and error detection rates with and without source highlighting, focusing on incorrect batch codes and units."
         ]
       ],
       "resource": "Public project · QualiFlow AI",
@@ -499,7 +512,7 @@ window.portfolio = {
     "network": {
       "kind": "Networks & mathematics",
       "title": "Network congestion",
-      "lead": "I compared two ways for wireless sensors to share bandwidth. Cooperation distributed capacity more evenly, with a measurable cost in throughput.",
+      "lead": "I compared independent and cooperative transmission strategies in simulated wireless sensor networks, measuring fairness, congestion and throughput.",
       "credit": "Collaborative research · Wireless sensor network simulation",
       "figure": "Strategy comparison",
       "views": [
@@ -530,16 +543,16 @@ window.portfolio = {
           68.9,
           80,
           " packets/s",
-          "The network delivered 5.6 fewer packets per second with cooperation. Sharing capacity more evenly came at a cost."
+          "Cooperation reduced average throughput from 74.5 to 68.9 packets per second. The network distributed capacity more evenly but delivered fewer packets overall."
         ]
       ],
       "sections": [
         [
           "My contribution",
-          "I modelled a wireless sensor network in Python, simulated packet traffic and compared how the two strategies shared bandwidth. I analysed fairness, buffer use and throughput together."
+          "I modelled the network in Python and simulated packet traffic under both strategies. I analysed how each affected the distribution of bandwidth, the load on sensor buffers and the number of packets delivered per second."
         ],
         [
-          "How the comparison works",
+          "Experimental design",
           "In the independent strategy, each sensor tries to maximise its own throughput. In the cooperative strategy, the reward also accounts for congestion and how fairly the sensors share capacity.",
           [
             "Build the network topology in NetworkX.",
@@ -553,8 +566,8 @@ window.portfolio = {
           "These are averages from simulations. Physical devices can behave differently because of interference, battery limits and changes in radio range. Averages also hide brief periods when individual sensors struggle to transmit."
         ],
         [
-          "What I’d test next",
-          "I would repeat each run with different random seeds and traffic bursts, report the spread of the results, then test the strategies on physical sensors."
+          "Further evaluation",
+          "I would repeat the simulations with different random seeds and traffic patterns, report the variation between runs and validate the results on physical sensors."
         ]
       ],
       "resource": "Research draft · Simulation study",
@@ -594,40 +607,40 @@ window.portfolio = {
   "exhibits": {
     "energy": [
       "CUESG",
-      "Each panel represents a month of demo data.",
-      "12 months of demo data",
-      "See data",
+      "Each panel shows one month of sample electricity use.",
+      "Monthly electricity use",
+      "Explore data",
       "Twelve teal glass panels show monthly electricity use in 2024. The third panel, March, is the tallest.",
-      "I built a dashboard that flags unusual energy readings so reviewers can check them against the original bills."
+      "CUESG helps reporting teams verify energy data. I built a dashboard that flags unusual readings and compares monthly figures with scanned utility bills."
     ],
     "quality": [
       "QualiFlow AI",
-      "One batch number links the email and the review.",
-      "From email to review",
+      "Follow a batch number from the source email to the review form.",
+      "Source verification",
       "Trace field",
       "Three layered documents trace batch MTF240611 from a sample email to a review checklist.",
-      "I built a tool that helps reviewers check AI-generated complaint records against the original email."
+      "QualiFlow AI turns pharmaceutical complaints into editable records. Reviewers can verify batch numbers, quantities and suggested risk levels against the source."
     ],
     "network": [
       "Networks",
-      "The threads represent traffic sharing a channel.",
+      "Each strand represents traffic on a shared wireless channel.",
       "A shared channel",
-      "See results",
+      "View results",
       "Fine teal threads pass through a shared channel between two metal rings. The shape illustrates the research question.",
-      "I simulated how wireless sensors share bandwidth and measured the cost of making access fairer."
+      "I simulated how wireless sensors share bandwidth. Cooperation improved fairness and reduced buffer use, while throughput fell by 5.6 packets per second."
     ],
     "community": [
       "Q&A",
-      "A question and a reply share the same space.",
-      "A question and a reply",
-      "See process",
+      "A question and its answers form a single discussion.",
+      "Questions and answers",
+      "View demo",
       "Two offset speech forms represent a question and its replies."
     ],
     "portfolio": [
       "Santoryu",
-      "Three intertwined strands represent the project’s visual identity.",
-      "Three strands",
-      "See process",
+      "Three strands form the visual signature of Santoryu.",
+      "Santoryu in 3D",
+      "Explore design",
       "Interlocking teal and silver tubes form a single three-lobed knot."
     ],
     "galaxy": [
@@ -646,9 +659,9 @@ window.portfolio = {
     ],
     "matcher": [
       "Screener",
-      "Seven panels represent the seven resumes I tested.",
+      "Each panel represents one of the seven resumes I reviewed.",
       "Seven test resumes",
-      "See process",
+      "Compare skills",
       "A sequence of seven document panels represents the seven resumes in the test."
     ],
     "forms": [

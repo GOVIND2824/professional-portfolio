@@ -125,7 +125,8 @@ main{min-width:0;outline:0;padding-top:8px;container-type:inline-size}
 .project-list .icon,.job .icon,.notes-list summary .icon,.skills summary .icon{color:var(--accent)}
 .project-list .mini-topic{color:var(--sub)}
 .project-list b{font-size:clamp(1.06rem,1.9vw,1.32rem)}
-.project-list small{display:none}
+.project-list small{display:block;max-width:48ch;line-height:1.4}
+.personal .project-reference{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.15em}
 .more{font-size:1.25rem;margin:1.75rem 0 1.2rem}
 .detail-toolbar{border-bottom:1px solid var(--hair)}
 #backrow{width:100%;gap:4px}
@@ -310,7 +311,6 @@ mark{color:var(--ink);background:var(--soft);border-bottom:2px solid var(--accen
   .rail a{padding-left:11px}
   .resume{font-size:.91rem;min-height:44px;padding:9px 14px}
   .project-list a{grid-template-columns:clamp(75px,16%,100px) 1fr 20px}
-  .project-list small{display:block}
   .project-list .mini-topic{display:none}
   .thumb b.short{font-size:.92rem}
   .description{grid-template-columns:minmax(0,1fr);padding:17px 0 13px}

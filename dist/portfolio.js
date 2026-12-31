@@ -196,15 +196,15 @@ function sizePlots(){
 
 
 const byArea={
- all:'Govind Aggarwal studied Computer Science and Mathematics at CHRIST University, Bengaluru. He built energy reporting tools at Green Computing Foundation and a full-stack Q&A app at NullClass EdTech. His Power BI dashboard won first place at DataQuest.',
- ai:'Govind Aggarwal worked on anomaly detection and bill verification during his AI internship at Green Computing Foundation. His projects include complaint triage with FastAPI and LangGraph and a resume matching tool built in Python.',
- data:'Govind Aggarwal won first place at DataQuest for a Power BI dashboard. At Green Computing Foundation, he built Streamlit views and used Python to check reported energy readings against scanned bills.',
- design:'Govind Aggarwal designs interfaces that help people verify information. His work includes energy dashboards, a source comparison tool for complaint reviewers and responsive invitation websites.',
- code:'Govind Aggarwal built a MERN Q&A application with ten Express routes and JWT authentication at NullClass EdTech. His work also includes Python APIs, Streamlit dashboards and a 3D portfolio.',
- security:'Govind Aggarwal implemented JWT authentication in a MERN application and used AES-GCM for personalised graduation pages. He studied Computer Science and Mathematics at CHRIST University, Bengaluru.',
- net:'Govind Aggarwal used Python, NetworkX and SimPy to study how wireless sensors share bandwidth. He compared throughput, buffer use and fairness under cooperative and independent strategies.',
- test:'Govind Aggarwal checked a matching tool across seven resumes and five evaluation fields. He also built checks to compare reported energy readings with scanned bills at Green Computing Foundation.',
- math:'Govind Aggarwal studied Computer Science and Mathematics at CHRIST University. He applied game theory and Jain’s fairness index to compare how wireless sensors shared bandwidth.'
+ all:'Govind Aggarwal studied Computer Science and Mathematics at CHRIST University in Bengaluru. At Green Computing Foundation, he developed tools for verifying energy reports. At NullClass EdTech, he built a full-stack Q&A platform. His Power BI dashboard earned first place at DataQuest.',
+ ai:'Govind Aggarwal combined optical character recognition and anomaly detection to validate energy reports at Green Computing Foundation. He also developed QualiFlow AI, a workflow for extracting and reviewing pharmaceutical complaint details.',
+ data:'Govind Aggarwal earned first place at DataQuest for an interactive Power BI dashboard. At Green Computing Foundation, he used Python and Streamlit to analyse monthly consumption and verify reported readings against utility bills.',
+ design:'Govind Aggarwal designs interfaces that help reviewers verify data at its source. His projects include an energy dashboard, a pharmaceutical complaint review workflow and Santoryu, an interactive portfolio with keyboard navigation and reduced motion.',
+ code:'Govind Aggarwal developed a full-stack Q&A platform at NullClass EdTech using React, Node.js, Express and MongoDB. He also created Santoryu, a narrated 3D portfolio built with Next.js, TypeScript and Three.js.',
+ security:'Govind Aggarwal implemented token-based authentication for a full-stack Q&A platform at NullClass EdTech. He also applied AES-GCM encryption to protect individual messages across six personalised graduation pages.',
+ net:'Govind Aggarwal used Python, NetworkX and SimPy to model congestion in wireless sensor networks. His research compares how cooperative and independent transmission strategies affect throughput, buffer use and fairness.',
+ test:'Govind Aggarwal evaluated a resume screening tool across seven documents and five fields. At Green Computing Foundation, he implemented checks to identify discrepancies between monthly energy reports and scanned utility bills.',
+ math:'Govind Aggarwal studied Computer Science and Mathematics at CHRIST University in Bengaluru. His research applies game theory and Jain’s fairness index to examine the trade-off between throughput and equitable bandwidth allocation in wireless networks.'
 };
 const panel=$('#panel');
 let panelOpener=null;
@@ -247,16 +247,17 @@ async function copy(button,mail=false){
 }
 const askData=()=>[
  ['What roles are you open to?',statusText()+'. I’m based in '+settings.location+'.','Contact me',route('contact'),'available availability internship job hiring full time location open relocate remote work delhi'],
- ['What did you build at CUESG?','In a team of four, I worked on energy dashboards, anomaly detection and checking reported readings against scanned bills.','Explore CUESG',projectUrl('energy','projects'),'energy data analytics machine learning ai ml streamlit python green computing foundation bills'],
- ['Can I see your full-stack work?','At NullClass EdTech I built a Q&A application with React, ten Express routes, MongoDB and JWT sign-in. The case study links to the live site.','See the Q&A project',projectUrl('community','projects'),'developer javascript api software web stack overflow clone node nullclass code development coding'],
- ['Where have you interned?','I worked on CUESG as an AI intern at Green Computing Foundation and built a Q&A application as a web developer intern at NullClass EdTech.','Read my experience',route('experience'),'experience work history internships career internship'],
- ['How did you test the resume screener?','I compared seven resumes across five evaluation fields, checking the matches and gaps against the source documents.','Compare a sample resume',projectUrl('matcher','projects'),'testing qa quality assurance skill matching jd job description ai python'],
- ['How do you approach interface design?','I start with a task someone needs to finish. In QualiFlow AI I kept the source email beside each extracted field so a reviewer could find transcription errors.','Try the complaint workflow',projectUrl('quality','projects'),'ui ux design frontend qualiflow ai genai complaint complaints triage'],
- ['What did your research find?','In our simulations, the cooperative strategy shared bandwidth more evenly and reduced buffer use. It also delivered fewer packets per second.','Adjust the network',route('research'),'wireless network networks congestion mathematics math sensors research fairness throughput simpy game theory'],
- ['Where have you used application security?','I used JWT authentication in my Q&A app at NullClass. For Graduation Galaxy, I used AES-GCM to protect personalised graduation pages.','View the graduation project',projectUrl('galaxy','projects'),'cybersecurity cyber security encryption sign in authentication privacy'],
- ['What recognition have you received?','My Power BI dashboard won first place at DataQuest. My team also presented CUESG at MSME Idea Hackathon 6.0.','Read about my background',route('about'),'power bi analytics hackathon achievements award leadership'],
- ['Where did you study?','I studied Computer Science and Mathematics at CHRIST University in Bengaluru, from July 2023 to December 2026.','About me',route('about'),'education degree college university background bengaluru qualification'],
- ['Which tools do you use?','I use Python for data analysis and machine learning, React and Node.js for web development, and Power BI for visualisation. The skills page connects each area to a project.','See my skills',route('skills'),'tools skills stack programming languages technologies'],
+ ['What was your contribution to CUESG?','I developed the dashboard, anomaly detection and bill verification features for our four-person team. Reviewers can trace an unusual energy reading to the original utility bill before including it in an environmental report.','Explore CUESG',projectUrl('energy','projects'),'energy data analytics machine learning ai ml streamlit python green computing foundation bills'],
+ ['Can I see your full-stack work?','At NullClass EdTech, I built a technical Q&A platform with React, Node.js and MongoDB. I implemented ten Express API routes and token-based authentication for accounts, posts and voting.','See the Q&A project',projectUrl('community','projects'),'developer javascript api software web stack overflow clone node nullclass code development coding'],
+ ['What is Santoryu?','Santoryu is my interactive portfolio. A narrated 3D character introduces my background and technical projects across a series of chapters. I built the experience with Next.js, TypeScript and Three.js, with keyboard navigation, reduced motion and an illustrated alternative.','Explore Santoryu',projectUrl('portfolio'),'santoryu interactive portfolio web development 3d threejs animation accessibility narration design'],
+ ['Where have you interned?','During my AI internship at Green Computing Foundation, I developed tools for energy reporting. My web development internship at NullClass EdTech focused on building a full-stack discussion platform.','View experience',route('experience'),'experience work history internships career internship'],
+ ['How did you test the resume screener?','I tested seven resumes across five evaluation fields. I compared each result with the original resume and the job requirements to check whether the reported matches and gaps were supported by the text.','Compare a sample resume',projectUrl('matcher','projects'),'testing qa quality assurance skill matching jd job description ai python'],
+ ['How do you approach interface design?','I start by identifying the decision a person needs to make. In QualiFlow AI, I placed the original complaint beside the extracted fields so analysts could verify batch codes, quantities and units before saving the record.','Try the complaint workflow',projectUrl('quality','projects'),'ui ux design frontend qualiflow ai genai complaint complaints triage'],
+ ['What did your research find?','In our simulations, cooperation increased Jain’s fairness index from 0.61 to 0.79 and reduced average buffer use by 8.6 percentage points. Average throughput declined by 5.6 packets per second.','Explore the research',route('research'),'wireless network networks congestion mathematics math sensors research fairness throughput simpy game theory'],
+ ['Where have you used application security?','I implemented JWT authentication for the Q&A platform at NullClass EdTech. In Graduation Galaxy, I used AES-GCM to encrypt each recipient’s message separately.','View the graduation project',projectUrl('galaxy','projects'),'cybersecurity cyber security encryption sign in authentication privacy'],
+ ['What recognition have you received?','My interactive Power BI dashboard earned first place at DataQuest during Xactitude 2025. My team also presented CUESG at the MSME Idea Hackathon 6.0.','Read about my background',route('about'),'power bi analytics hackathon achievements award leadership'],
+ ['Where did you study?','I studied Computer Science and Mathematics at CHRIST University in Bengaluru from July 2023 to December 2026.','About me',route('about'),'education degree college university background bengaluru qualification'],
+ ['Which tools do you use?','I use Python for data analysis and machine learning, React and Node.js for web applications, and Power BI for interactive dashboards. The Skills section illustrates how I applied each tool in a project.','See my skills',route('skills'),'tools skills stack programming languages technologies'],
  ['How can I get your resume?','You can download my one-page resume as a PDF. It covers my experience, projects, education and technical skills.','Download resume','https://govind-aggarwal.pages.dev/resume','cv pdf download resume get'],
  ['How can I contact you?','Use the contact form to share a job description, request an interview or ask about a project. You can choose where I should reply.','Open contact form',route('contact'),'email linkedin github opportunity connect message reach phone interview']
 ];
@@ -308,21 +309,21 @@ function accessPanel(){
 const panels={
   access:accessPanel,
   availability:()=>['Availability',contactBlurb()+`<a href="${route('contact')}" class="primary">Get in touch</a>`],
-  brief:()=>['Recruiter summary',`<p>A short introduction for sharing with your team.</p>
+  brief:()=>['Recruiter summary',`<p>Share this summary of my experience, selected work and availability with your team.</p>
     <textarea readonly id="brief-text" rows="8" aria-label="Professional summary">${esc(recruiterSummary())}</textarea>
     <div class="row"><button type="button" class="primary" data-copy="summary">${icon('Copy')}Copy summary</button>
     <a href="https://govind-aggarwal.pages.dev/resume" target="_blank" rel="noopener noreferrer" class="plain">${icon('Download')}Download resume</a></div>`],
-  ask:()=>['Ask Govind',`<p>Search my prepared answers. Your search stays in this browser.</p>
+  ask:()=>['Ask Govind',`<p>Find answers about my experience, projects and availability. Searches stay in your browser.</p>
     <label class="ask-search">${icon('Search')}<input id="ask-filter" type="search" aria-label="Search prepared answers" placeholder="Try “internships” or “Power BI”" maxlength="100" autocomplete="off" spellcheck="false"></label>
     <div class="sr" id="answer-count" role="status"></div>
     <div id="ask-results"></div><a href="${route('contact')}" class="plain">Ask me directly</a>`],
   privacy:()=>['Privacy',`<h3>Browsing the portfolio</h3>
     <p>This site saves your theme, text size, contrast, link and motion preferences in this browser when local storage is available. The interactive examples use sample data. Searches in Ask Govind stay in your browser.</p>
     <h3>When you send an enquiry on the live site</h3>
-    <p>Google Apps Script processes the details and files you submit. The full message goes to my Gmail account. I record the time, reference, subject category, organisation, role and follow-up details in a private Google Sheet.</p>
-    <p>If you request a confirmation, the address you choose gets a short receipt. It contains no attachments or message text. Select “No response required” to skip email replies.</p>
-    <h3>Abuse prevention</h3><p>The service uses a one-time form token and hashed address and request identifiers to limit repeat submissions. Old entries are cleared on a later submission after 24 hours.</p>
-    <h3>Questions or removal</h3><p>Please avoid sensitive documents. To ask about your data or request removal, ${contact.email?`email <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:`use <a href="${contact.live}">the live contact form</a>`} with your reference. External sites have their own privacy policies.</p>`]
+    <p>Google Apps Script processes the details and files you submit. I receive the full message in Gmail. I record the time, reference, subject category, organisation, role and follow-up details in a private Google Sheet.</p>
+    <p>If you request confirmation, a receipt goes to your selected email address. It excludes your message and attachments. Select “No response required” to skip email replies.</p>
+    <h3>Abuse prevention</h3><p>The service uses a one-time form token and hashed address and request identifiers to limit repeat submissions. Rate-limit entries older than 24 hours are cleared when a subsequent enquiry is submitted.</p>
+    <h3>Data enquiries and removal requests</h3><p>Please avoid sensitive documents. To ask about your data or request removal, ${contact.email?`email <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:`use <a href="${contact.live}">the live contact form</a>`} with your reference. External sites have their own privacy policies.</p>`]
 };
 function openPanel(name,source){
   if(!Object.hasOwn(panels,name))return;
@@ -504,8 +505,8 @@ function proof(id){
   if(k==='quality')return complaint();
   if(k==='network')return compare();
   if(k==='matcher')return matcher();
-  if(k==='community')return `<div class="go-live"><h3>Community Q&amp;A</h3><p>Browse questions and answers in the app I built during my internship at NullClass.</p>${external(links.community,'Open live demo','primary')}</div>`;
-  return `<dl class="facts">${[['Question',work[id].problem],['Approach',work[id].action],['Tools',work[id].tools]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  if(k==='community')return `<div class="go-live"><h3>Community Q&amp;A</h3><p>Explore the full-stack discussion platform I developed at NullClass EdTech. Search technical questions, read answers and review community votes.</p>${external(links.community,'Open live demo','primary')}</div>`;
+  return `<dl class="facts">${[['Challenge',work[id].problem],['Approach',work[id].action],['Tools',work[id].tools]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 }
 
 let elapsed=0,stamp=0;
@@ -583,7 +584,7 @@ function setupDiagram(){
   startDiagram();
 }
 function explanation(){
-  return coop?'Sensors take turns using the relay. Each has a chance to send its data.':'Sensors compete for the relay. One busy sensor can get more turns than its neighbours.';
+  return coop?'In this illustration, sensors take turns transmitting through the relay so each has an opportunity to send data.':'Sensors compete for access to the relay. A sensor with more traffic can occupy a larger share of the channel.';
 }
 function disclosure(parts,key){
   return `<div class="notes-list">${parts.map(([name,body,steps,tools],i)=>`<details data-note="${key}-${i}" ${detailsOpen.has(key+'-'+i)?'open':''}>
@@ -596,7 +597,7 @@ function research(inProject=false){
     <div class="intro">
       ${inProject?'<div class="overline">Networks &amp; mathematics</div>':''}
       <${inProject?'h1':'h2'}>How can sensors share bandwidth more fairly?</${inProject?'h1':'h2'}>
-      <p>I simulated a wireless network to see what happens when sensors cooperate. They shared capacity more evenly and used less buffer space, but sent fewer packets per second.</p>
+      <p>I compared independent and cooperative transmission strategies in a simulated wireless sensor network. Cooperation raised Jain’s fairness index from 0.61 to 0.79 and reduced average buffer use by 8.6 percentage points. Throughput fell from 74.5 to 68.9 packets per second.</p>
       <p class="meta">Collaborative research · CHRIST University, Bengaluru</p>
     </div>
     <figure class="diagram">
@@ -617,7 +618,7 @@ function projects(){
     const alias=featured()[first.indexOf(k)]||k,p=work[alias];
     return `${i===3&&focusArea!=='all'?'<h2 class="more">More projects</h2>':''}<a data-project="${k}" href="${projectUrl(k)}">
       <img src="${picture(k,true)}" alt="" width="108" height="70">
-      <span><b>${p.title}</b><small>${p.topic}</small></span>
+      <span><b>${p.title}</b><small>${p.caption}</small></span>
       <span class="mini-topic">${p.topic}</span>
       ${icon('ChevronRight')}</a>`;
   }).join('')}</div>`;
@@ -638,7 +639,7 @@ function caseStudy(k){
     main=`<article class="study"><div class="intro"><div class="overline">${p.topic}</div><h1>${p.title}</h1><p>${p.summary}</p>
       <div class="row"><p class="meta">${p.context}</p>${projectActions(k)}</div></div>
       ${k==='matcher'?matcher():`<img class="feature-image" src="${picture(k)}" alt="${exhibits[k][4]}">`}
-      <dl class="facts">${[['The problem',p.problem],['My contribution',p.action],['Outcome',p.result],['Tools & methods',p.tools]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></article>`;
+      <dl class="facts">${[['Challenge',p.problem],['My contribution',p.action],['Outcome',p.result],['Tools & methods',p.tools]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></article>`;
   }
   return `${main}<div class="case-footer action-row"><a class="quiet-link" href="${route('projects')}">All projects</a><a class="plain" data-study href="${projectUrl(next)}">Next · ${work[next].title}</a></div>`;
 }
@@ -663,14 +664,14 @@ function experience(){
 }
 function skillList(){
   const examples={
-    code:['I connected a React interface to 10 Express routes and stored questions, answers and user profiles in MongoDB.','JavaScript · React · Node.js · Express · REST APIs · MongoDB'],
-    data:['I organised a competition dataset into a dashboard people could explore. It took first place at DataQuest.','Power BI · Data visualisation'],
-    ai:['I built a workflow that extracts details from complaints and suggests a risk level for a reviewer to check.','Python · FastAPI · LangGraph · Groq'],
-    design:['I designed a path from a building’s monthly energy trend to a specific reading and its source bill.','Dashboard design · Interaction design · Streamlit'],
-    net:['I simulated sensors competing for bandwidth and compared how much data reached the receiver.','Python · SimPy · NetworkX'],
-    security:['I encrypted personal messages on six graduation pages and gave each recipient a separate riddle.','JavaScript · AES-256-GCM'],
-    math:['I used Jain’s fairness index to measure how evenly a group of sensors shared a channel.','Game theory · Numerical simulation · Performance analysis'],
-    test:['I checked how well a matching tool identified skills and gaps across seven resumes and five evaluation fields.','Manual review · Test cases · Python · Streamlit']
+    code:['For Community Q&A, I built a React interface, implemented ten REST API routes in Express and modelled the relationships between users, questions and answers in MongoDB.','JavaScript · React · Node.js · Express · REST APIs · MongoDB'],
+    data:['I organised the DataQuest competition dataset into interactive Power BI views that let users compare values across the dataset. The dashboard earned first place.','Power BI · Data visualisation'],
+    ai:['For QualiFlow AI, I built a workflow that extracts complaint details, proposes a risk level and presents the original text for an analyst to review.','Python · FastAPI · LangGraph · Groq'],
+    design:['I designed the CUESG dashboard around a reviewer’s investigation, from identifying a change in monthly consumption to checking the original bill.','Dashboard design · Interaction design · Streamlit'],
+    net:['I modelled a wireless sensor network in NetworkX and used SimPy to compare packet delivery and congestion under two transmission strategies.','Python · SimPy · NetworkX'],
+    security:['For Graduation Galaxy, I encrypted each recipient’s message separately using AES-GCM and designed a personalised riddle for each page.','JavaScript · AES-256-GCM'],
+    math:['I used Jain’s fairness index to measure the distribution of bandwidth across sensors and compared it with the total number of packets delivered per second.','Game theory · Numerical simulation · Performance analysis'],
+    test:['I manually verified resume screening results across seven documents, checking five fields against the source text and the requirements of each role.','Manual review · Test cases · Python · Streamlit']
   };
   const itemOrder=unique([focusArea,...Object.keys(skills)]).filter(k=>k!=='all');
   return `<div class="skills">${itemOrder.map(k=>{
@@ -684,31 +685,31 @@ function skillList(){
 }
 function about(){
   const highlights={
-    all:'On CUESG, that meant letting someone trace a spike in electricity use back to a bill. For QualiFlow AI, it meant keeping a complaint next to the details the model extracted so a reviewer could catch a mistake.',
-    code:'At NullClass, I built a Q&A site from the React interface to the API and database. On my own, I built Santoryu to explore how 3D scenes and keyboard controls could work together.',
-    ai:'My team presented our energy reporting system, CUESG, at the MSME Idea Hackathon 6.0. I worked on detecting unusual readings and matching them to scanned bills so a reviewer could check each flag.',
-    data:'My Power BI dashboard won first place at DataQuest. On CUESG, I wanted reviewers to be able to follow an unusual monthly reading all the way back to the source bill.',
-    design:'I helped design the TechLeons logo and was invited to join the core design team. In my interface work I care about small decisions, like how many steps it takes to get from a chart to the bill behind it.',
-    security:'When I built six graduation pages, each person needed to see only their own message. I encrypted each message separately and designed a different riddle for each recipient.',
-    net:'In my wireless network simulations, cooperation helped sensors share a channel more fairly. It also reduced the number of packets delivered per second. I wanted readers to see both results together.',
-    math:'My network research started with a question about measurement. If total throughput rises, does every sensor benefit? I used Jain’s fairness index to check how evenly the sensors shared capacity.',
-    test:'I checked a resume screener against seven resumes, comparing matches and gaps with the original documents. I applied the same idea to CUESG by comparing reported energy readings with scanned bills.'
+    all:'At Green Computing Foundation, I developed tools that help analysts trace unusual energy readings back to utility bills. I applied the same principle in QualiFlow AI, where reviewers can verify an AI-generated complaint record against the original email.',
+    code:'During my internship at NullClass EdTech, I developed a question-and-answer platform using React, Node.js and MongoDB. I also created <a class="project-reference" href="'+projectUrl('portfolio')+'" data-project="portfolio">Santoryu</a>, a narrated 3D portfolio that guides visitors through my projects and experience in interactive chapters.',
+    ai:'At Green Computing Foundation, I combined optical character recognition with anomaly detection to verify energy reports. In QualiFlow AI, I designed a workflow that extracts details from pharmaceutical complaints and presents suggested risk levels for human review.',
+    data:'My interactive Power BI dashboard won first place at DataQuest. At Green Computing Foundation, I developed a dashboard that lets analysts trace changes in monthly electricity consumption to individual buildings and verify the figures against source bills.',
+    design:'I design interfaces around the decisions people need to make. For CUESG, I connected each building’s consumption trends to its utility bills. For QualiFlow AI, I placed extracted details alongside the original complaint so reviewers can verify them in context.',
+    security:'I have applied authentication and encryption to two distinct problems. At NullClass EdTech, I used JSON Web Tokens to authenticate contributors. In Graduation Galaxy, I encrypted six personal messages separately to protect each recipient’s privacy.',
+    net:'My research examines how wireless sensors share limited bandwidth. I simulated independent and cooperative transmission strategies, then compared throughput, buffer use and fairness to understand how each strategy affects individual sensors and the network as a whole.',
+    math:'My research uses game theory to study how wireless sensors compete for bandwidth. I applied Jain’s fairness index alongside throughput measurements to determine how evenly the benefits of a shared channel were distributed across sensors.',
+    test:'I evaluate how reliably software represents its source data. I checked a resume screening tool across seven documents and five evaluation fields. At Green Computing Foundation, I developed checks that flag discrepancies between energy reports and scanned utility bills.'
   };
   const evidence={code:'community',ai:'energy',data:'dataquest',design:'app',security:'galaxy',net:'network',math:'network',test:'qa'}[focusArea];
   return `<article class="about">
     <div class="intro personal">
       <div class="portrait"><img src="https://govind-aggarwal.pages.dev/assets/govind-aggarwal.jpg" referrerpolicy="no-referrer" width="960" height="1280" alt="Govind Aggarwal" decoding="async"></div>
       <h2>Govind Aggarwal</h2>
-      <p>I studied Computer Science and Mathematics at CHRIST University in Bengaluru. I like building tools that help people check what they’re seeing.</p>
+      <p>I studied Computer Science and Mathematics at CHRIST University in Bengaluru. My work spans software development, applied AI and data visualisation, with a focus on helping people interpret and verify complex information.</p>
       <p>${highlights[focusArea]}</p>
       ${evidence?`<a class="plain" data-project="${keyOf(evidence)}" href="${projectUrl(evidence,'projects')}">View ${work[evidence].title}${icon('ChevronRight')}</a>`:''}
     </div>
     ${contactBlurb()}
     <dl class="facts biography">
       <div><dt>Education</dt><dd><b>B.Sc. Computer Science and Mathematics</b><p>CHRIST (Deemed to be University), Bengaluru</p><small>July 2023 – December 2026</small></dd></div>
-      <div><dt>Recognition</dt><dd><b>First place at DataQuest</b><p>I won the dashboard competition at Xactitude 2025, hosted by Kristu Jayanti College, with an interactive Power BI dashboard.</p><p>My team also presented CUESG at the MSME Idea Hackathon 6.0.</p></dd></div>
-      <div><dt>Leadership</dt><dd><p>I helped design the TechLeons logo and joined the core design team. I led event planning for TechLeons and Convergence, working with student volunteers and faculty.</p></dd></div>
-      <div><dt>Beyond code</dt><dd><p>I worked on design for Vinculum, the Mathematics department’s magazine, and contributed design and review work to VISMAYA. I also placed second in inter-college basketball.</p></dd></div>
+      <div><dt>Recognition</dt><dd><b>First place at DataQuest</b><p>My interactive Power BI dashboard won the DataQuest competition at Xactitude 2025, hosted by Kristu Jayanti College.</p><p>My team presented CUESG, our environmental reporting system, at the MSME Idea Hackathon 6.0.</p></dd></div>
+      <div><dt>Leadership</dt><dd><p>I led event planning for TechLeons and Convergence, coordinating with faculty and student volunteers. After contributing to the TechLeons logo, I joined the core design team.</p></dd></div>
+      <div><dt>Campus activities</dt><dd><p>I contributed to the design of Vinculum, the Department of Mathematics magazine, and to design and editorial review for VISMAYA. My basketball team placed second in an intercollegiate competition.</p></dd></div>
       <div><dt>Languages</dt><dd>English, Hindi, Sanskrit and German (A1).</dd></div>
     </dl>
     <a href="${route('contact')}" class="plain">Get in touch</a>
@@ -716,10 +717,10 @@ function about(){
 }
 function contactPage(){
   return `<section class="contact">
-    <p>Have a role in mind or a question about my work? ${contact.email?'Share the details below or email me directly.':'This local example only previews your message. Use the live form to contact me.'}</p>
+    <p>${contact.email?'For job opportunities, interview requests or project enquiries, use the form below or email me directly. You can include a job description and specify how you would like me to respond.':'This local example only previews your message. Use the live form to contact me.'}</p>
     ${contactBlurb()}
     <div id="contact-form"></div>
-    <button class="plain" type="button" data-panel="privacy">How I handle your details</button>
+    <button class="plain" type="button" data-panel="privacy">How I use your information</button>
     <div class="connect">
       <div><div><span class="overline">${contact.email?'Email':'Contact'}</span>
         ${contact.email?`<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:external(contact.live,'Open live contact form')}</div>

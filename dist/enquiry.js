@@ -8,7 +8,7 @@ const kinds=['Job opportunity','Internship','Interview invitation','Freelance pr
 const options=a=>a.map(x=>'<option>'+x+'</option>').join('');
 const buttonLabel=online?'Send enquiry':'Preview enquiry';
 const panels=new Map();
-const mailHelp='If your confirmation doesn’t arrive within a few minutes, please check your Spam or Junk folder.';
+const mailHelp='If you do not receive a confirmation within a few minutes, please check your Spam or Junk folder.';
 function createPanel(scope){
   const section=document.createElement('section');
   section.className='enquiries';
@@ -28,10 +28,10 @@ function createPanel(scope){
         <label data-hiring>Work arrangement<select name="mode"><option value="">Select if known</option>${options(['On-site','Hybrid','Remote','Flexible'])}</select></label>
         <label data-hiring>Location<span> (optional)</span><input name="location" maxlength="80"></label>
         <label data-hiring>Job posting<span> (optional)</span><input name="posting" type="url" maxlength="450" placeholder="https://" pattern="https://.+"></label>
-        <label class="wide">Message<span data-note> (optional)</span><textarea autocomplete="off" name="note" rows="3" maxlength="1800" placeholder="Add any details you’d like me to know."></textarea></label>
+        <label class="wide">Message<span data-note> (optional)</span><textarea autocomplete="off" name="note" rows="3" maxlength="1800" placeholder="Include any relevant details, timelines or next steps."></textarea></label>
         <label class="wide files" ${online?'':'hidden'}>Attach documents<span> (optional)</span>
           <input type="file" name="files" accept=".pdf,.jpg,.jpeg,.png" multiple>
-          <small>Up to 3 PDF, JPG or PNG files, 10 MB total. Please leave out confidential documents.</small>
+          <small>Up to 3 PDF, JPG or PNG files, 10 MB total. Please exclude confidential documents.</small>
         </label>
         <label class="wide">May Govind reply to the email address you entered?
           <select name="reply" required>
@@ -42,7 +42,7 @@ function createPanel(scope){
           </select>
         </label>
         <label data-other>Preferred email address<input name="other" type="email" maxlength="254" autocomplete="off" required></label>
-        <label data-reply>Preferred way to connect<select name="method">${options(['Email','Phone','LinkedIn'])}</select></label>
+        <label data-reply>Preferred contact method<select name="method">${options(['Email','Phone','LinkedIn'])}</select></label>
         <label data-phone>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="26" required placeholder="Include country code"></label>
         <label data-social>LinkedIn profile<input type="url" name="linkedin" maxlength="240" placeholder="https://www.linkedin.com/in/…" required></label>
         <label class="companyfax" aria-hidden="true">Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
@@ -102,7 +102,7 @@ function createPanel(scope){
     $('[data-dest]').textContent=val(alternate?'other':'email')||'my preferred email address';
     $('[data-info]').textContent=online?
       (canReply?mailHelp+' ':pref==='No reply'?'No confirmation or follow-up email will be sent. ':'')+
-       'Google processes this enquiry. Govind keeps the full message in Gmail and tracks the organisation, role and follow-up status privately.':
+       'Google processes your enquiry. Govind receives your message in Gmail and records the organisation, role and follow-up status in a private tracker.':
       'Use sample details here. This demo keeps the preview in your browser. For replies and attachments, use the live contact form.';
   }
   form.addEventListener('input',e=>{

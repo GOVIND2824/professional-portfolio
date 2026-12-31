@@ -24,13 +24,13 @@ const data={};
 vm.runInNewContext(read('dist/content.js'),{window:data});
 const {areas,nav,work,slug,paths}=data.portfolio;
 const profileTitle='Govind Aggarwal | Computer Science & Mathematics';
-const profileDescription='Explore my software, data and design work, from an energy reporting dashboard to research on wireless networks.';
+const profileDescription='Explore Govind Aggarwal’s work in software development, data analytics and applied AI, including energy reporting tools and wireless network research.';
 const sections={
- projects:'Explore nine projects in software, data, AI and design through case studies and interactive examples.',
- experience:'My internships at Green Computing Foundation and NullClass EdTech, including energy reporting and web development.',
- research:'See how cooperation changes throughput and fairness in a wireless sensor network. Try the interactive simulation.',
- skills:'Explore the tools, methods and projects behind my technical skills.',
- about:'My background in computer science and mathematics, design work and experience at CHRIST University in Bengaluru.',
+ projects:'Explore nine case studies covering software development, applied AI, analytics, research and interface design.',
+ experience:'Explore my AI and web development internships at Green Computing Foundation and NullClass EdTech, from utility bill verification to a full-stack Q&A platform.',
+ research:'Compare how independent and cooperative transmission strategies affect fairness, congestion and throughput in wireless sensor networks.',
+ skills:'See how I applied Python, React, Power BI and other tools in software projects, analytics and wireless network research.',
+ about:'Learn about my background in Computer Science and Mathematics at CHRIST University, my internships, project work and student leadership.',
  contact:'Contact Govind Aggarwal about a role, an internship, a project or a research collaboration.'
 };
 
