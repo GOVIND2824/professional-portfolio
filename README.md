@@ -59,6 +59,10 @@ Cloudflare Pages builds each update to `main` with `npm run build` and publishes
 
 To change the availability shown to recruiters, edit [dist/settings.js](dist/settings.js). Set `available` to `false` to pause applications, or update `roles`, `work` and `relocation` to change the wording. The change goes live after a successful deployment from `main`.
 
-The production build verifies the resume, portrait and public contact configuration against fixed checksums before copying them from the previous release. For a fresh deployment, `PORTFOLIO_LOCAL_SOURCE` can point to an existing release directory or `PORTFOLIO_SOURCE` to its HTTPS origin. The ongoing build uses the live portfolio by default. The public source preview keeps submissions in the browser. Google account credentials, tracker contents and visitor messages are never part of the site build.
+The production build verifies the resume, portrait and public contact configuration against fixed checksums before copying them from the previous release. For a fresh deployment, `PORTFOLIO_LOCAL_SOURCE` can point to an existing release directory or `PORTFOLIO_SOURCE` to its HTTPS origin. By default, the build retries transient failures on the live portfolio. To make recovery independent of the primary site, set `PORTFOLIO_BACKUP_SOURCE` to a second HTTPS origin with a known good release. All three checksums still apply. If validation fails, the build stops before replacing the previous output.
+
+To build offline, keep `assets/Govind_Aggarwal_Resume.pdf`, `assets/govind-aggarwal.jpg` and `enquiry.js` in a local release directory outside this repository. Set `PORTFOLIO_LOCAL_SOURCE` to that directory and run `npm run build`. Run `npm test` to check the public preview, including routes, sharing cards, project links and recovery from interrupted downloads.
+
+ The public source preview keeps submissions in the browser. Google account credentials, tracker contents and visitor messages are never part of the site build.
 
 [GitHub](https://github.com/GOVIND2824) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/govind-aggarwal-25a237288/) &nbsp; · &nbsp; [Other portfolio](https://govind-aggarwal.vercel.app/)

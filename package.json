@@ -11,7 +11,7 @@
   },
   "scripts": {
     "build": "node scripts/build.cjs --live && node scripts/verify.cjs",
-    "test": "node scripts/build.cjs && node scripts/verify.cjs",
+    "test": "node --test scripts/release.test.cjs && node scripts/build.cjs && node scripts/verify.cjs",
     "start": "node scripts/serve.cjs",
     "cards": "node scripts/cards.cjs"
   },

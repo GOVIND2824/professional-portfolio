@@ -36,15 +36,8 @@ const sections={
 
 // The private tracker and Google account credentials never enter this build.
 // The two files below and the form's public delivery settings stay outside Git.
-async function releaseFile(name){
-  if(process.env.PORTFOLIO_LOCAL_SOURCE) return fs.readFileSync(path.join(process.env.PORTFOLIO_LOCAL_SOURCE,name));
-  const origin = new URL(process.env.PORTFOLIO_SOURCE || site);
-  if(origin.protocol!=='https:'||origin.username||origin.password)throw Error('Use an HTTPS origin.');
-  const response=await fetch(new URL('/'+name,origin),{redirect:'error',signal:AbortSignal.timeout(30000)});
-  if(!response.ok)throw new Error('Could not retrieve '+name+' from the previous release ('+response.status+').');
-  return Buffer.from(await response.arrayBuffer());
-}
 async function prepareProduction(){
+  const releaseFile=require('./release.cjs').releaseReader(site);
   const pdf='assets/Govind_Aggarwal_Resume.pdf',photo='assets/govind-aggarwal.jpg';
   const [resume,portrait,client]=await Promise.all([pdf,photo,'enquiry.js'].map(releaseFile));
   check(pdf,resume,'774d0f7837ab596cabbf744b630df2e174f210927a8a54abc7f0841bfb895919');
@@ -55,6 +48,9 @@ async function prepareProduction(){
   const endpoint=lines[0].match(/^const ENDPOINT = '(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)';$/)?.[1];
   const owner=lines[1].match(/^const owner='([\w.+-]+@[\w.-]+)';$/)?.[1];
   if(!endpoint||!owner)throw Error('Invalid contact configuration.');
+  return {endpoint,owner,lines,pdf,photo,resume,portrait};
+}
+function installProduction({owner,lines,pdf,photo,resume,portrait}){
   write(pdf,resume);
   write(photo,portrait);
   write('enquiry.js',read('dist/enquiry.js').replace(/^const ENDPOINT = .*$/m,lines[0]).replace(/^const owner=.*$/m,lines[1]));
@@ -64,14 +60,17 @@ async function prepareProduction(){
     .replaceAll(site+'/assets/govind-aggarwal.jpg','/assets/govind-aggarwal.jpg')
     .replaceAll('target="_blank" rel="noopener noreferrer" href="/resume"','download="Govind_Aggarwal_Resume.pdf" href="/assets/Govind_Aggarwal_Resume.pdf"')
     .replaceAll('href="/resume" target="_blank" rel="noopener noreferrer" class="plain"','href="/assets/Govind_Aggarwal_Resume.pdf" download class="plain"'));
-  return {endpoint,owner};
 }
+
 async function build(){
+  // Leave the last successful output in place if release retrieval or validation fails.
+  const release=live ? await prepareProduction() : null;
   fs.rmSync(out,{recursive:true,force:true});
   fs.cpSync('dist',out,{recursive:true});
   let layout=read('scripts/layout.html');
   if(live){
-    const {endpoint,owner}=await prepareProduction();
+    const {endpoint,owner}=release;
+    installProduction(release);
     layout=layout.replace("connect-src 'none'","connect-src "+endpoint+" https://script.googleusercontent.com")
       .replace("img-src 'self' "+site+"/assets/govind-aggarwal.jpg","img-src 'self'")
       .replaceAll(site+'/resume','/resume')
@@ -141,4 +140,3 @@ async function build(){
   console.log((live?'Production':'Preview')+' build with '+pages.length+' pages and '+publicPaths.length+' canonical links.');
 }
 build().catch(err=>{console.error(err.message);process.exitCode=1});
-

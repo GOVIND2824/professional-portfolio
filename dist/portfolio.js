@@ -625,7 +625,11 @@ function projects(){
 }
 function projectActions(k){
   const link=links[k];
-  return link?external(link,k==='community'?'Live demo':k==='portfolio'?'Visit Santoryu':'View on GitHub','plain project-source'):'';
+  if(!link) return '';
+  const source={community:'Stackoverflow',portfolio:'santoryu-portfolio'}[k];
+  const label=k==='community'?'Live demo':k==='portfolio'?'Visit Santoryu':'View on GitHub';
+  return external(link,label,'plain project-source')+
+    (source?external('https://github.com/GOVIND2824/'+source,'View on GitHub','plain project-source'):'');
 }
 function caseStudy(k){
   const data=cases[k],p=work[k],list=sortedProjects(),next=list[(list.indexOf(k)+1)%list.length];
