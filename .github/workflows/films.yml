@@ -1,39 +1,103 @@
-name: Stage six pointer-free walkthroughs
+name: Verify all six published video replacements
 on:
   push:
     branches: ['studio/project-films-6f05da2']
-    paths: ['.github/workflows/films.yml']
 permissions:
-  actions: read
-  contents: write
+  contents: read
 jobs:
-  stage:
-    if: github.repository == 'GOVIND2824/professional-portfolio'
+  browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Verify the six archives and stage only their six MP4 files
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exercise all video links and playback at three screen widths
         run: |
-          python3 - <<'PY'
-          import base64, hashlib, io, json, subprocess, zipfile
-          root = 'repos/GOVIND2824/professional-portfolio'
-          media = [["cuesg",18478644664,"3be5e83da7666cd811654cf18e03b77e14a604cc6fcb4808c9f3341148798688",425611],["questions",18479187828,"58e66ab181041dab4aa938ed8939eaf0868a716c70723ea5376957c9f76c4f81",446539],["qualiflow",18479192973,"098976ca8a380a65c75d08b35d817af1af3129284efbc8c45cef34e90ff5ec01",367804],["santoryu",18478952357,"1ff1cd87c83f54df7ef047897a2e225ac25fdfdf72f94445669fd15eca68f095",796140],["matcher",18478648045,"1efcc0306303a938bd41500edefdda8736f5d31780a602dc36925cdc9b3b8b5a",323417],["portfolio",18478948679,"fbff453c12b1ec333ba092006f59b05d9f410725f5300029e6b6220b0fea6af6",497255]]
-          assert len(media) == 6
-          # No checkout, no untrusted commands, no change to any branch.
-          for name, artifact, digest, size in media:
-              data = subprocess.check_output(['gh','api',f'{root}/actions/artifacts/{artifact}/zip'])
-              assert len(data) == size and hashlib.sha256(data).hexdigest() == digest
-              with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                  assert sorted(archive.namelist()) == [name+'.jpg',name+'.mp4']
-                  for filename in [name+'.mp4']:
-                      assert archive.getinfo(filename).file_size < 15000000
-                      buf = archive.read(filename)
-                      assert buf[4:8] == b'ftyp' and b'avc1' in buf and b'soun' not in buf
-                      body = json.dumps(dict(encoding='base64',content=base64.b64encode(buf).decode()))
-                      obj = subprocess.check_output(['gh','api',f'{root}/git/blobs','-X','POST','--input','-'],input=body.encode())
-                      sha = json.loads(obj)['sha']
-                      assert sha == hashlib.sha1(('blob '+str(len(buf))+chr(0)).encode()+buf).hexdigest()
-                      print("ASSET",filename,sha,len(buf),hashlib.sha256(buf).hexdigest(),flush=True)
-          PY
+          export CHROME="$(command -v google-chrome)"
+          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1
+          cat > "$RUNNER_TEMP/check/view.cjs" <<'END'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          const defs=[["cuesg","CUESG","/projects/cuesg",20,"cuesg"],["questions","Stack Overflow clone","/projects/community-qa",15,"Stackoverflow"],["qualiflow","QualiFlow AI","/projects/qualiflow-ai",18,"QualiFlow-AI"],["santoryu","Santoryu","/projects/santoryu",17,"santoryu-portfolio"],["matcher","Resume matcher","/projects/resume-screener",17,"ai-resume-screener"],["portfolio","Professional portfolio","/projects/wireless-networks",18,"professional-portfolio"]];
+          const origin="https://govind-aggarwal.pages.dev";
+          (async()=>{
+            const expected={"cuesg":["918f34903a544f0646e5c79418d02a981a815ee2fea7ce8294b61aeba74085b5",20.458333333333332],"questions":["b372772d829d7f75500d27e7181b954ba3eab56a3947bc640ef307bbda31171a",14.833333333333334],"qualiflow":["884bb030272bcb43763ee99474a8a32403967a75b9476cf9600f30fbb886a95a",17.791666666666668],"santoryu":["69e4a5ddd9feae4fe8de449fbad405424669d401872621b05377ff58d289cd3e",16.833333333333332],"matcher":["edd6ce233cf00295e13dbeaab41cf938b4d681865d4980904cd5c802198ef00c",17.041666666666668],"portfolio":["e5c7fc8fc1742e64b3be861e5e4348dc710a8234e42f6c518b4684fd14561a1d",17.541666666666668]};
+            const {createHash}=require('node:crypto');
+            for(const [id] of defs){
+              let actual;
+              for(let attempt=0;attempt<4;attempt++){
+                const res=await fetch(origin+'/films/'+id+'.mp4',{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
+                assert.equal(res.status,200);
+                assert.match(res.headers.get('content-type'),/^video\/mp4/);
+                actual=createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest("hex");
+                if(actual===expected[id][0])break;
+                await new Promise(done=>setTimeout(done,6000));
+              }
+              assert.equal(actual,expected[id][0],"published file "+id);
+              console.log('media verified',id,actual);
+            }
+            const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--mute-audio']});
+            try {
+              for(const [width,height] of [[1366,850],[390,844],[320,640]]){
+                const context=await browser.newContext({viewport:{width,height}});
+                if(width===390)await context.addInitScript(()=>localStorage.setItem("govind.theme","dark"));
+                const page=await context.newPage(), errors=[];
+                page.setDefaultTimeout(16000);
+                page.on("pageerror",e=>errors.push(e.message));
+                page.on("response",r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+                await page.goto(origin+'/demos#matcher');
+                await page.locator('#film-title').getByText('Resume matcher',{exact:true}).waitFor();
+                for(const [id,title,link,seconds,repo] of defs){
+                  await page.locator('[data-film="'+id+'"]').click();
+                  await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
+                  assert.equal(await page.locator('#source').getAttribute('href'),'https://github.com/GOVIND2824/'+repo);
+                  assert.equal(await page.locator('#study').getAttribute('href'),link);
+                  const player=page.locator('video');
+                  assert.ok((await player.getAttribute('src')).endsWith('/films/'+id+'.mp4'));
+                  assert.equal(await player.evaluate(el=>el.paused),true);
+                  const [heightDiff, widthDiff, centerDelta] = await player.evaluate(el=>{
+                    const video=el.getBoundingClientRect();
+                    const frame=el.parentElement.getBoundingClientRect();
+                    const play=document.querySelector('#start-film').getBoundingClientRect();
+                    return [Math.abs(frame.height-video.height), Math.abs(frame.width-video.width), Math.abs(play.y+play.height/2-video.y-video.height/2)];
+                  });
+                  assert.ok(Math.max(heightDiff,widthDiff,centerDelta)<1.5,"frame fit "+[width,id,heightDiff,widthDiff,centerDelta].join(" "));
+                  assert.equal(await page.locator('#file').getAttribute('href'),origin+'/films/'+id+'.mp4');
+                  if(id==="cuesg"){
+                    await page.waitForFunction(()=>Array.from(document.images).every(im=>im.naturalWidth>0));
+                    await page.evaluate(()=>document.fonts.ready);
+                  }
+                  await page.locator('#start-film').click();
+                  await page.waitForFunction(()=>document.querySelector('video').currentTime>.18);
+                  const info=await player.evaluate(el=>[Math.round(el.duration),el.videoWidth,el.videoHeight]);
+                  assert.deepEqual(info,[seconds,1536,864]);
+                  assert.ok(Math.abs((await player.evaluate(el=>el.duration))-expected[id][1])<0.025, 'exact duration '+id);
+                  await player.evaluate(el=>{el.pause();el.currentTime=el.duration-.55});
+                  await page.waitForFunction(()=>!document.querySelector('video').seeking);
+                  await page.locator('#transcript summary').click();
+                  assert.equal(await page.locator('#transcript li').count(),3);
+                  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'page overflow '+width+' '+id);
+                  console.log('film ok',width,id,info);
+                }
+                assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth>0)));
+                assert.deepEqual(errors,[]);
+                if(width!==320){
+                  await page.goto(origin+'/projects');
+                  await page.locator('a[href="/demos"]').first().waitFor();
+                  for(const [id,title,link] of defs){
+                    await page.goto(origin+'/demos#'+id);
+                    await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
+                    await page.goto(origin+link);
+                    await page.locator('a[href="/demos#'+id+'"]').first().waitFor();
+                    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'case overflow '+width+' '+id);
+                  }
+                }
+                assert.deepEqual(errors,[]);
+                console.log('gallery ok',width);
+                await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          END
+          node "$RUNNER_TEMP/check/view.cjs"
