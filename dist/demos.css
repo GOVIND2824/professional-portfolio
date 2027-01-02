@@ -8,9 +8,9 @@
 .gallery-heading p{color:var(--sub);font-size:.96rem}
 .screening{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(320px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .screening section{min-width:0}
-.preview{background:#111821;position:relative;overflow:hidden;border-radius:14px;box-shadow:0 9px 24px #13273916;isolation:isolate}
-.preview video{aspect-ratio:16/9;width:100%;height:auto;scroll-margin:18px;display:block}
-.preview:focus-within{outline:3px solid var(--teal);outline-offset:4px}
+.walkthrough-player{background:#111821;position:relative;overflow:hidden;border-radius:14px;box-shadow:0 9px 24px #13273916;isolation:isolate}
+.walkthrough-player video{aspect-ratio:16/9;width:100%;height:auto;scroll-margin:18px;display:block}
+.walkthrough-player:focus-within{outline:3px solid var(--teal);outline-offset:4px}
 #start-film{position:absolute;inset:0;margin:auto;border-radius:50%;width:clamp(54px,5.4vw,78px);height:clamp(54px,5.4vw,78px);display:grid;place-items:center;background:#09232ef0;color:white;border:2px solid #fff;box-shadow:0 4px 26px #07122238}
 #start-film[hidden]{display:none}
 #start-film:hover,#start-film:focus-visible{background:#006d77}
@@ -49,7 +49,7 @@
   .cinema header>a:last-child{font-size:.87rem}
   .gallery-heading{gap:5px}
   .gallery-heading p,.film-links{font-size:.9rem}
-  .preview{border-radius:9px}
+  .walkthrough-player{border-radius:9px}
   .film-links{gap:6px 14px;margin:13px 0}
   #study{padding:6px 11px}
   #summary{font-size:1rem}

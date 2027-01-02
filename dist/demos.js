@@ -94,7 +94,7 @@ const demos = [
 ];
 
 const find = selector => document.querySelector(selector);
-const player = find('.preview video');
+const player = find('.walkthrough-player video');
 const start = find('#start-film');
 const playlist = [...document.querySelectorAll('[data-film]')];
 
