@@ -20,8 +20,9 @@ const canvas=createCanvas(W,H), ctx=canvas.getContext('2d');
 const samples=createCanvas(920,6*259), gallery=samples.getContext('2d');
 const delay=ms=>new Promise(done=>setTimeout(done,ms));
 const total=key==='cuesg'||key==='matcher'?5:4;
-let browser,p,video,exited,frame=0,chapter=0,caption='',tip,origin;
-const shot=async()=>loadImage(await p.screenshot({type:'png',timeout:12000}));
+let browser,p,video,exited,frame=0,chapter=0,caption='',origin;
+const interactions=[];
+const shot=async()=>loadImage(await p.screenshot({type:'png',caret:'hide',style:'*, *::before, *::after {cursor:none !important}',timeout:12000}));
 function label(title){
   if(chapter)gallery.drawImage(canvas,460,(chapter-1)*259,460,259);
   chapter++;
@@ -33,7 +34,7 @@ function encode(){
   video=spawn(process.env.FFMPEG,['-loglevel','error','-f','rawvideo','-pixel_format','rgba','-video_size',W+'x'+H,'-framerate',String(FPS),'-i','pipe:0','-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','title='+spec[0]+' | Govind Aggarwal','out/'+key+'.mp4'],{stdio:['pipe','ignore','inherit']});
   exited=once(video,'close');
 }
-function draw(img,cursor,ripple){
+function draw(img){
   ctx.drawImage(img,0,0,W,748);
   ctx.fillStyle='#111821';ctx.fillRect(0,748,W,116);
   ctx.fillStyle='#364353';ctx.fillRect(0,748,W,2);
@@ -44,19 +45,13 @@ function draw(img,cursor,ripple){
   ctx.textAlign='left';ctx.font='bold 30px "DejaVu Sans"';ctx.fillStyle='#fcfcfd';
   if(ctx.measureText(caption).width>W-76)throw Error('Caption does not fit');
   ctx.fillText(caption,36,835);
-  if(cursor){
-    ctx.save();ctx.translate(cursor.x*1.2,cursor.y*1.2);
-    if(ripple){ctx.beginPath();ctx.arc(0,0,8+32*ripple,0,Math.PI*2);ctx.fillStyle='#ffbf463a';ctx.fill();ctx.strokeStyle='#ffb442';ctx.lineWidth=3;ctx.stroke();}
-    ctx.fillStyle='#142137';ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.strokeStyle='white';
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(4,29);ctx.lineTo(10,22);ctx.lineTo(17,36);ctx.lineTo(23,33);ctx.lineTo(16,19);ctx.lineTo(28,18);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
-  }
   return canvas.data();
 }
 async function flush(buf,count=1){
   for(let j=0;j<count;j++){if(!video.stdin.write(buf))await once(video.stdin,'drain');frame++}
 }
 async function pause(seconds,proof=false){
-  const img=await shot(); const buf=draw(img,tip);
+  const img=await shot(); const buf=draw(img);
   if(proof){
     gallery.drawImage(canvas,0,(chapter-1)*259,460,259);
     if((key==='cuesg' ? chapter===2 : chapter===1))fs.writeFileSync('out/'+key+'.jpg',canvas.toBuffer('image/jpeg',91));
@@ -65,7 +60,7 @@ async function pause(seconds,proof=false){
 }
 async function live(seconds){
   const goal=Math.round(seconds*FPS);
-  for(let i=0;i<goal;i+=2){await flush(draw(await shot(),tip),2)}
+  for(let i=0;i<goal;i+=2){await flush(draw(await shot()),2)}
 }
 const button=label=>p.getByRole('button',{name:label}).first();
 async function pos(loc){
@@ -81,25 +76,21 @@ async function align(loc,top=100){
     const scroll=box||document.scrollingElement;
     scroll.scrollBy({top:el.getBoundingClientRect().top-top,behavior:'instant'});
   },top);
-  tip=null;
+
   await delay(480);
 }
 async function aim(loc,press=true){
   let target=await pos(loc);
   if(target.y<10||target.y>597){await align(loc,300);target=await pos(loc)}
   if(target.y<0||target.y>624||target.x<0||target.x>1280) throw Error('Target out of frame '+JSON.stringify(target));
-  const start=tip||{x:target.x>620?target.x-176:target.x+176,y:target.y>310?target.y-87:target.y+87};
-  const img=await shot();
-  for(let k=1;k<=17;k++){
-    const z=.5-.5*Math.cos(Math.PI*k/17);
-    tip={x:start.x+z*(target.x-start.x),y:start.y+z*(target.y-start.y)-12*Math.sin(z*Math.PI)};
-    await flush(draw(img,tip));
-  }
+  // Preserve the original timing. Only the application and caption are recorded.
+  const first=frame;
+  await flush(draw(await shot()),17);
   await loc.hover();await delay(160);
-  const over=await shot();await flush(draw(over,tip),6);
+  await flush(draw(await shot()),press?13:6);
+  interactions.push({first,last:frame-1,x:Math.round(target.x*1.2),y:Math.round(target.y*1.2)});
   if(press){
-    for(let k=1;k<=7;k++)await flush(draw(over,tip,k/7));
-    await loc.click();await p.mouse.move(1268,610);tip=null;await delay(380);
+    await loc.click();await p.mouse.move(1268,610);await delay(380);
   }
 }
 async function scene(title,seconds=2.7){label(title);await pause(seconds,true)}
@@ -112,6 +103,17 @@ async function finish(){
   const bytes=fs.statSync('out/'+key+'.mp4').size;
   if(bytes<50000||bytes>15000000||frame/FPS<12)throw Error('Unexpected video size or duration');
   console.log("DELIVERY",key,frame/FPS,bytes);
+  console.log("INTERACTIONS",key,JSON.stringify(interactions));
+  // Decode the final frame before each action and inspect its target area.
+  const inspect=createCanvas(430,interactions.length*134), ix=inspect.getContext('2d');
+  const {execFileSync}=require('node:child_process');
+  for(const [i,a] of interactions.entries()){
+    const x=Math.max(0,Math.min(W-430,a.x-215)),y=Math.max(0,Math.min(748-132,a.y-66));
+    const source=execFileSync(process.env.FFMPEG,['-loglevel','error','-i','out/'+key+'.mp4','-vf','select=eq(n\\,'+a.last+'),crop=430:132:'+x+':'+y,'-frames:v','1','-f','image2pipe','-c:v','png','pipe:1']);
+    ix.drawImage(await loadImage(source),0,i*134);
+  }
+  const proof=inspect.toBuffer('image/jpeg',93).toString('base64');
+  for(let k=0;k<proof.length;k+=4300)console.log('TARGET '+proof.slice(k,k+4300));
   const board=createCanvas(920,chapter*259);
   board.getContext('2d').drawImage(samples,0,0);
   const jpg=board.toBuffer('image/jpeg',79).toString('base64');
@@ -289,7 +291,7 @@ const stories={
     const slider=p.locator('#nodes');
     await aim(slider,false);
     for(let j=0;j<4;j++){await slider.press('ArrowRight');await live(.28)}
-    tip=null;
+
     await scene('Add more sensors to put pressure on the shared channel.',1.7);
     await live(.95);
     await aim(p.locator('[data-scheme="1"]'));

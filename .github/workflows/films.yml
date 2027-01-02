@@ -1,87 +1,71 @@
-name: Check published walkthrough playback
+name: Capture walkthroughs without pointer overlays
 on:
   push:
     branches: ['studio/project-films-6f05da2']
 permissions:
   contents: read
 jobs:
-  browser:
+  record:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - film: cuesg
+            repo: cuesg
+            version: e10a34873e63ae524c07d49948671b5c3fe9b4a7
+          - film: questions
+            repo: Stackoverflow
+            version: faaa175e1f83a8422f85a9d89c722fe4f61e5c17
+          - film: qualiflow
+            repo: QualiFlow-AI
+            version: c2bb5807b04bc99a55deaeb4842432591e72c2b4
+          - film: santoryu
+            repo: santoryu-portfolio
+            version: 5b04d64515a70eb82fb88ffba1d07648ac037898
+          - film: matcher
+            repo: ai-resume-screener
+            version: 86b2bc0039523115687fdeb6d47f8d4391e1aec8
+          - film: portfolio
+            repo: professional-portfolio
+            version: 6f05da24ad28665e57e654ed5861e41dc3efbb98
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio
+      - uses: actions/checkout@v4
+        with:
+          repository: GOVIND2824/${{ matrix.repo }}
+          ref: ${{ matrix.version }}
+          persist-credentials: false
+          path: app
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Exercise all video links and playback at three screen widths
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build an isolated demo and capture the interactions
+        env:
+          FILM: ${{ matrix.film }}
+          NEXT_TELEMETRY_DISABLED: '1'
+          STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '2'
         run: |
+          set -eu
+          mkdir out
+          npm install --prefix studio --ignore-scripts --no-audit --no-fund playwright-core@1 @napi-rs/canvas@0.1
+          python -m pip -q install imageio-ffmpeg
+          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
           export CHROME="$(command -v google-chrome)"
-          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1
-          cat > "$RUNNER_TEMP/check/view.cjs" <<'END'
-          const {chromium}=require('playwright-core');
-          const assert=require('node:assert/strict');
-          const defs=[["cuesg","CUESG","/projects/cuesg",20,"cuesg"],["questions","Stack Overflow clone","/projects/community-qa",15,"Stackoverflow"],["qualiflow","QualiFlow AI","/projects/qualiflow-ai",18,"QualiFlow-AI"],["santoryu","Santoryu","/projects/santoryu",17,"santoryu-portfolio"],["matcher","Resume matcher","/projects/resume-screener",17,"ai-resume-screener"],["portfolio","Professional portfolio","/projects/wireless-networks",18,"professional-portfolio"]];
-          const origin="https://govind-aggarwal.pages.dev";
-          (async()=>{
-            const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--mute-audio']});
-            try {
-              for(const [width,height] of [[1366,850],[390,844],[320,640]]){
-                const context=await browser.newContext({viewport:{width,height}});
-                if(width===390)await context.addInitScript(()=>localStorage.setItem("govind.theme","dark"));
-                const page=await context.newPage(), errors=[];
-                page.setDefaultTimeout(16000);
-                page.on("pageerror",e=>errors.push(e.message));
-                page.on("response",r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
-                await page.goto(origin+'/demos#matcher');
-                await page.locator('#film-title').getByText('Resume matcher',{exact:true}).waitFor();
-                for(const [id,title,link,seconds,repo] of defs){
-                  await page.locator('[data-film="'+id+'"]').click();
-                  await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
-                  assert.equal(await page.locator('#source').getAttribute('href'),'https://github.com/GOVIND2824/'+repo);
-                  assert.equal(await page.locator('#study').getAttribute('href'),link);
-                  const player=page.locator('video');
-                  assert.ok((await player.getAttribute('src')).endsWith('/films/'+id+'.mp4'));
-                  assert.equal(await player.evaluate(el=>el.paused),true);
-                  const [heightDiff, widthDiff, centerDelta] = await player.evaluate(el=>{
-                    const video=el.getBoundingClientRect();
-                    const frame=el.parentElement.getBoundingClientRect();
-                    const play=document.querySelector('#start-film').getBoundingClientRect();
-                    return [Math.abs(frame.height-video.height), Math.abs(frame.width-video.width), Math.abs(play.y+play.height/2-video.y-video.height/2)];
-                  });
-                  assert.ok(Math.max(heightDiff,widthDiff,centerDelta)<1.5,"frame fit "+[width,id,heightDiff,widthDiff,centerDelta].join(" "));
-                  assert.equal(await page.locator('#file').getAttribute('href'),origin+'/films/'+id+'.mp4');
-                  if(id==="cuesg"){
-                    await page.waitForFunction(()=>Array.from(document.images).every(im=>im.naturalWidth>0));
-                    await page.evaluate(()=>document.fonts.ready);
-                  }
-                  await page.locator('#start-film').click();
-                  await page.waitForFunction(()=>document.querySelector('video').currentTime>.18);
-                  const info=await player.evaluate(el=>[Math.round(el.duration),el.videoWidth,el.videoHeight]);
-                  assert.deepEqual(info,[seconds,1536,864]);
-                  await player.evaluate(el=>{el.pause();el.currentTime=el.duration-.55});
-                  await page.waitForFunction(()=>!document.querySelector('video').seeking);
-                  await page.locator('#transcript summary').click();
-                  assert.equal(await page.locator('#transcript li').count(),3);
-                  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'page overflow '+width+' '+id);
-                  console.log('film ok',width,id,info);
-                }
-                assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth>0)));
-                assert.deepEqual(errors,[]);
-                if(width!==320){
-                  await page.goto(origin+'/projects');
-                  await page.locator('a[href="/demos"]').first().waitFor();
-                  for(const [id,title,link] of defs){
-                    await page.goto(origin+'/demos#'+id);
-                    await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
-                    await page.goto(origin+link);
-                    await page.locator('a[href="/demos#'+id+'"]').first().waitFor();
-                    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'case overflow '+width+' '+id);
-                  }
-                }
-                assert.deepEqual(errors,[]);
-                console.log('gallery ok',width);
-                await context.close();
-              }
-            }finally{await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          END
-          node "$RUNNER_TEMP/check/view.cjs"
+          bash studio/serve.sh
+          node studio/film.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough-${{ matrix.film }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 4
