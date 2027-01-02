@@ -1,71 +1,39 @@
-name: Capture walkthroughs without pointer overlays
+name: Stage six pointer-free walkthroughs
 on:
   push:
     branches: ['studio/project-films-6f05da2']
+    paths: ['.github/workflows/films.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  record:
+  stage:
+    if: github.repository == 'GOVIND2824/professional-portfolio'
     runs-on: ubuntu-latest
-    timeout-minutes: 14
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - film: cuesg
-            repo: cuesg
-            version: e10a34873e63ae524c07d49948671b5c3fe9b4a7
-          - film: questions
-            repo: Stackoverflow
-            version: faaa175e1f83a8422f85a9d89c722fe4f61e5c17
-          - film: qualiflow
-            repo: QualiFlow-AI
-            version: c2bb5807b04bc99a55deaeb4842432591e72c2b4
-          - film: santoryu
-            repo: santoryu-portfolio
-            version: 5b04d64515a70eb82fb88ffba1d07648ac037898
-          - film: matcher
-            repo: ai-resume-screener
-            version: 86b2bc0039523115687fdeb6d47f8d4391e1aec8
-          - film: portfolio
-            repo: professional-portfolio
-            version: 6f05da24ad28665e57e654ed5861e41dc3efbb98
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: studio
-      - uses: actions/checkout@v4
-        with:
-          repository: GOVIND2824/${{ matrix.repo }}
-          ref: ${{ matrix.version }}
-          persist-credentials: false
-          path: app
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Build an isolated demo and capture the interactions
+      - name: Verify the six archives and stage only their six MP4 files
         env:
-          FILM: ${{ matrix.film }}
-          NEXT_TELEMETRY_DISABLED: '1'
-          STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
-          OMP_NUM_THREADS: '2'
-          OPENBLAS_NUM_THREADS: '2'
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          mkdir out
-          npm install --prefix studio --ignore-scripts --no-audit --no-fund playwright-core@1 @napi-rs/canvas@0.1
-          python -m pip -q install imageio-ffmpeg
-          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
-          export CHROME="$(command -v google-chrome)"
-          bash studio/serve.sh
-          node studio/film.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: walkthrough-${{ matrix.film }}
-          path: out/
-          if-no-files-found: error
-          retention-days: 4
+          python3 - <<'PY'
+          import base64, hashlib, io, json, subprocess, zipfile
+          root = 'repos/GOVIND2824/professional-portfolio'
+          media = [["cuesg",18478644664,"3be5e83da7666cd811654cf18e03b77e14a604cc6fcb4808c9f3341148798688",425611],["questions",18479187828,"58e66ab181041dab4aa938ed8939eaf0868a716c70723ea5376957c9f76c4f81",446539],["qualiflow",18479192973,"098976ca8a380a65c75d08b35d817af1af3129284efbc8c45cef34e90ff5ec01",367804],["santoryu",18478952357,"1ff1cd87c83f54df7ef047897a2e225ac25fdfdf72f94445669fd15eca68f095",796140],["matcher",18478648045,"1efcc0306303a938bd41500edefdda8736f5d31780a602dc36925cdc9b3b8b5a",323417],["portfolio",18478948679,"fbff453c12b1ec333ba092006f59b05d9f410725f5300029e6b6220b0fea6af6",497255]]
+          assert len(media) == 6
+          # No checkout, no untrusted commands, no change to any branch.
+          for name, artifact, digest, size in media:
+              data = subprocess.check_output(['gh','api',f'{root}/actions/artifacts/{artifact}/zip'])
+              assert len(data) == size and hashlib.sha256(data).hexdigest() == digest
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  assert sorted(archive.namelist()) == [name+'.jpg',name+'.mp4']
+                  for filename in [name+'.mp4']:
+                      assert archive.getinfo(filename).file_size < 15000000
+                      buf = archive.read(filename)
+                      assert buf[4:8] == b'ftyp' and b'avc1' in buf and b'soun' not in buf
+                      body = json.dumps(dict(encoding='base64',content=base64.b64encode(buf).decode()))
+                      obj = subprocess.check_output(['gh','api',f'{root}/git/blobs','-X','POST','--input','-'],input=body.encode())
+                      sha = json.loads(obj)['sha']
+                      assert sha == hashlib.sha1(('blob '+str(len(buf))+chr(0)).encode()+buf).hexdigest()
+                      print("ASSET",filename,sha,len(buf),hashlib.sha256(buf).hexdigest(),flush=True)
+          PY
