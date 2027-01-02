@@ -156,26 +156,30 @@ const stories={
   async cuesg(){
     await open('/');
     const load=button(/Load Demo Data/);
-    await align(load,330);
+    await align(p.locator('.hero-title').first(),72);
     await scene('Load 24 months of sample data from eight buildings.');
     await aim(load);
     const metrics=p.locator('.metric-card').first();
     await metrics.waitFor({timeout:65000});
     await p.getByRole('tab',{name:/Anomaly Console/}).first().waitFor({timeout:65000});
-    await align(metrics,69);
+    await align(metrics,46);
+    await p.locator('[data-testid="stPlotlyChart"] .main-svg').first().waitFor();
+    await delay(3100);
+    const painted=await p.locator('[data-testid="stPlotlyChart"] svg.main-svg:visible').count();
+    if(painted<2)throw Error('Waiting for the monthly chart');
     await scene('Compare the three emissions scopes with monthly energy use.',4.1);
     const anomalies=p.getByRole('tab',{name:/Anomaly Console/}).first();
     await align(anomalies,82);
     await scene('Open the anomaly console to investigate unusual readings.',1.65);
     await aim(anomalies);
-    await align(anomalies,74);
+    await align(anomalies,47);await delay(1200);
     await scene('Review flagged records before preparing the report.',3.9);
     const report=button(/Prepare report/);
     await align(report,360);await pause(.9);
     await aim(report);
     const pdf=button(/Download PDF/);
     await pdf.waitFor({timeout:90000});await align(pdf,345);
-    await scene('The dashboard generates a PDF for review and a Markdown copy.',3.4);
+    await scene('The dashboard generates a PDF report and a Markdown copy.',3.4);
   },
   async questions(){
     await open('/');
@@ -204,7 +208,7 @@ const stories={
     await p.waitForURL('**/dashboard');
     await open('/complaints/new');
     const input=p.getByPlaceholder(/Paste complaint text/);
-    await input.fill('Product: Example tablets 500 mg. Batch: QC-2407. The distributor found damaged packaging on 12 boxes. Please investigate the seals.');
+    await input.fill('Product: Example tablets 500 mg\nBatch: QC-2407\nQuantity affected: 12 boxes\nThe distributor found damaged packaging. Please check the seals.');
     const extract=button(/Extract pasted complaint/);
     await align(extract,370);
     await scene('Start with a sample complaint about damaged packaging.',3);
@@ -268,6 +272,10 @@ const stories={
     await open('/projects/wireless-networks.html');
     const diagram=p.locator('.diagram').first();
     await align(diagram,71);
+    const independent=p.locator('[data-scheme="0"]');
+    await independent.click();
+    await p.mouse.move(1204,480);
+    await align(diagram,49);
     const play=p.locator('[data-act=simulation]');
     if(/play|resume/i.test(await play.innerText()))await play.click();
     await scene('See how sensors share one relay in the network illustration.',1.9);
@@ -279,6 +287,7 @@ const stories={
     await scene('Add more sensors to put pressure on the shared channel.',1.7);
     await live(.95);
     await aim(p.locator('[data-scheme="1"]'));
+    if(await p.locator('[data-scheme="1"]').getAttribute('aria-pressed')!=="true")throw Error('Strategy did not change');
     await scene('Switch to cooperation so the sensors take turns.',1.7);
     await live(1.7);
     const result=p.locator('#comparison');

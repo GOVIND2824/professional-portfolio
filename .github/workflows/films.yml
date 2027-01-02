@@ -15,18 +15,9 @@ jobs:
           - film: cuesg
             repo: cuesg
             version: e10a34873e63ae524c07d49948671b5c3fe9b4a7
-          - film: questions
-            repo: Stackoverflow
-            version: faaa175e1f83a8422f85a9d89c722fe4f61e5c17
           - film: qualiflow
             repo: QualiFlow-AI
             version: c2bb5807b04bc99a55deaeb4842432591e72c2b4
-          - film: santoryu
-            repo: santoryu-portfolio
-            version: 5b04d64515a70eb82fb88ffba1d07648ac037898
-          - film: matcher
-            repo: ai-resume-screener
-            version: 86b2bc0039523115687fdeb6d47f8d4391e1aec8
           - film: portfolio
             repo: professional-portfolio
             version: 6f05da24ad28665e57e654ed5861e41dc3efbb98
