@@ -1,56 +1,49 @@
-name: Record project walkthroughs
+name: Stage verified video files
 on:
   push:
     branches: ['studio/project-films-6f05da2']
+    paths: ['.github/workflows/films.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  record:
+  stage:
+    if: github.repository == 'GOVIND2824/professional-portfolio'
     runs-on: ubuntu-latest
-    timeout-minutes: 14
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - film: cuesg
-            repo: cuesg
-            version: e10a34873e63ae524c07d49948671b5c3fe9b4a7
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: studio
-      - uses: actions/checkout@v4
-        with:
-          repository: GOVIND2824/${{ matrix.repo }}
-          ref: ${{ matrix.version }}
-          persist-credentials: false
-          path: app
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Build an isolated demo and capture the interactions
+      - name: Verify the six archives and stage only their MP4 and JPEG files
         env:
-          FILM: ${{ matrix.film }}
-          NEXT_TELEMETRY_DISABLED: '1'
-          STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
-          OMP_NUM_THREADS: '2'
-          OPENBLAS_NUM_THREADS: '2'
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          mkdir out
-          npm install --prefix studio --ignore-scripts --no-audit --no-fund playwright-core@1 @napi-rs/canvas@0.1
-          python -m pip -q install imageio-ffmpeg
-          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
-          export CHROME="$(command -v google-chrome)"
-          bash studio/serve.sh
-          node studio/film.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: walkthrough-${{ matrix.film }}
-          path: out/
-          if-no-files-found: error
-          retention-days: 4
+          python3 - <<'PY'
+          import base64, hashlib, io, json, subprocess, zipfile
+          root = 'repos/GOVIND2824/professional-portfolio'
+          media = [
+            ('cuesg', 18464359866, 'c0455633a2d7f4575c0f17780dd97d2abf1cf94878e5965e49bb3a536a0ee265', 466317),
+            ('santoryu', 18466075152, '1221c1e8c1482e5e8b99917fd899ac73cdafa6c339e14d4cce9dc0ed68468ec5', 842169),
+            ('questions', 18465551847, 'dc337bdea2f87c0926ecd6cf79502728857ccb7f5766994301418b5bfe468841', 461671),
+            ('matcher', 18464838319, '49cdbb5ea4c913ab42962c341fdf3656538632b6e1a095784a60091fa9b7e8e0', 339133),
+            ('portfolio', 18465043037, '57e9556b98266d2f961b1bbe77330c48caf014cf8a719b6c371618e8b6093abb', 510859),
+            ('qualiflow', 18464459419, 'd7168c79355622938e644c449f58bff2d0df07ac4bcb7c79e7fd6f48e2c20970', 393849),
+          ]
+          assert len(media) == 6
+          # No checkout, no untrusted commands, no change to any branch.
+          for name, artifact, digest, size in media:
+              data = subprocess.check_output(['gh','api',f'{root}/actions/artifacts/{artifact}/zip'])
+              assert len(data) == size and hashlib.sha256(data).hexdigest() == digest
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  assert sorted(archive.namelist()) == [name+'.jpg',name+'.mp4']
+                  for filename in archive.namelist():
+                      assert archive.getinfo(filename).file_size < 15000000
+                      buf = archive.read(filename)
+                      if filename.endswith('.jpg'):
+                          assert buf[:2] == bytes([255,216])
+                      else:
+                          assert buf[4:8] == b'ftyp' and b'avc1' in buf and b'soun' not in buf
+                      body = json.dumps(dict(encoding='base64',content=base64.b64encode(buf).decode()))
+                      obj = subprocess.check_output(['gh','api',f'{root}/git/blobs','-X','POST','--input','-'],input=body.encode())
+                      sha = json.loads(obj)['sha']
+                      assert sha == hashlib.sha1(('blob '+str(len(buf))+chr(0)).encode()+buf).hexdigest()
+                      print("ASSET",filename,sha,len(buf),flush=True)
+          PY
