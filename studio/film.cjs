@@ -156,13 +156,19 @@ const stories={
   async cuesg(){
     await open('/');
     const load=button(/Load Demo Data/);
-    await align(p.locator('.hero-title').first(),72);
+    await load.waitFor();
+    await delay(2300);
+    await align(load,462);
+    await align(load,462);
+    const loadPos=await pos(load), heroPos=await pos(p.locator('.hero-title').first());
+    console.log('Framing',loadPos,heroPos);
+    if(loadPos.y>552||heroPos.y<24)throw Error('Opening frame not aligned');
     await scene('Load 24 months of sample data from eight buildings.');
     await aim(load);
     const metrics=p.locator('.metric-card').first();
     await metrics.waitFor({timeout:65000});
     await p.getByRole('tab',{name:/Anomaly Console/}).first().waitFor({timeout:65000});
-    await align(metrics,46);
+    await align(metrics,24);
     await p.locator('[data-testid="stPlotlyChart"] .main-svg').first().waitFor();
     await delay(3100);
     const painted=await p.locator('[data-testid="stPlotlyChart"] svg.main-svg:visible').count();

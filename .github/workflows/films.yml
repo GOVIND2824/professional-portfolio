@@ -15,12 +15,6 @@ jobs:
           - film: cuesg
             repo: cuesg
             version: e10a34873e63ae524c07d49948671b5c3fe9b4a7
-          - film: qualiflow
-            repo: QualiFlow-AI
-            version: c2bb5807b04bc99a55deaeb4842432591e72c2b4
-          - film: portfolio
-            repo: professional-portfolio
-            version: 6f05da24ad28665e57e654ed5861e41dc3efbb98
     steps:
       - uses: actions/checkout@v4
         with:
