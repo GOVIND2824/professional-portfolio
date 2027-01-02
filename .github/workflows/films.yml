@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 56049236c1f79ea67fec7ac96ccc945c9bd40845
+          ref: 70a3d8c50ec5b0c0094d61eda491d832887ecc3d
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -41,6 +41,10 @@ jobs:
                 page.on("response",r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
                 await page.goto(origin+'/demos#matcher');
                 await page.locator('#film-title').getByText('Resume matcher',{exact:true}).waitFor();
+                const showFrame = async () => {
+                  const data=await page.screenshot({type:'jpeg',quality:72,fullPage:true});
+                  if(width!==320){const base=data.toString("base64");for(let i=0;i<base.length;i+=4450) console.log('FRAME'+width+' '+base.slice(i,i+4450))}
+                };
                 for(const [id,title,link,seconds,repo] of defs){
                   await page.locator('[data-film="'+id+'"]').click();
                   await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
@@ -49,6 +53,19 @@ jobs:
                   const player=page.locator('video');
                   assert.ok((await player.getAttribute('src')).endsWith('/films/'+id+'.mp4'));
                   assert.equal(await player.evaluate(el=>el.paused),true);
+                  const [heightDiff, widthDiff, centerDelta] = await player.evaluate(el=>{
+                    const video=el.getBoundingClientRect();
+                    const frame=el.parentElement.getBoundingClientRect();
+                    const play=document.querySelector('#start-film').getBoundingClientRect();
+                    return [Math.abs(frame.height-video.height), Math.abs(frame.width-video.width), Math.abs(play.y+play.height/2-video.y-video.height/2)];
+                  });
+                  assert.ok(Math.max(heightDiff,widthDiff,centerDelta)<1.5,"frame fit "+[width,id,heightDiff,widthDiff,centerDelta].join(" "));
+                  assert.equal(await page.locator('#file').getAttribute('href'),origin+'/films/'+id+'.mp4');
+                  if(id==="cuesg"){
+                    await page.waitForFunction(()=>Array.from(document.images).every(im=>im.naturalWidth>0));
+                    await page.evaluate(()=>document.fonts.ready);
+                    await showFrame();
+                  }
                   await page.locator('#start-film').click();
                   await page.waitForFunction(()=>document.querySelector('video').currentTime>.18);
                   const info=await player.evaluate(el=>[Math.round(el.duration),el.videoWidth,el.videoHeight]);
@@ -61,18 +78,19 @@ jobs:
                   console.log('film ok',width,id,info);
                 }
                 assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth>0)));
-                const data=await page.screenshot({type:'jpeg',quality:68,fullPage:true});
-                if(width!==320){const base=data.toString("base64");for(let i=0;i<base.length;i+=4450) console.log('FRAME'+width+' '+base.slice(i,i+4450))}
                 assert.deepEqual(errors,[]);
                 if(width!==320){
                   await page.goto(origin+'/projects');
                   await page.locator('a[href="/demos"]').first().waitFor();
                   for(const [id,title,link] of defs){
+                    await page.goto(origin+'/demos#'+id);
+                    await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
                     await page.goto(origin+link);
                     await page.locator('a[href="/demos#'+id+'"]').first().waitFor();
                     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'case overflow '+width+' '+id);
                   }
                 }
+                assert.deepEqual(errors,[]);
                 console.log('gallery ok',width);
                 await context.close();
               }
