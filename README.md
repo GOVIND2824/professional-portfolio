@@ -6,6 +6,10 @@ I study how people make decisions with data. I built this portfolio so you can t
 
 [![Govind Aggarwal • Computer Science and Mathematics • Live portfolio](dist/cards/profile.jpg)](https://govind-aggarwal.pages.dev/)
 
+## Project videos
+
+[Watch all six walkthroughs](https://govind-aggarwal.pages.dev/demos) or [jump to the wireless network simulation](https://govind-aggarwal.pages.dev/demos#portfolio). Each video includes on-screen captions and a written guide. The gallery loads video on demand.
+
 ## Try the projects
 
 | Project | What you can do |
@@ -55,7 +59,7 @@ The generated images are included. To regenerate them, install the optional `sha
 
 ## Deployment and privacy
 
-Cloudflare Pages builds each update to `main` with `npm run build` and publishes only `public/`. The build creates 24 main URLs plus the views that remember a selected interest. Visitors can open or refresh each link directly.
+Cloudflare Pages builds each update to `main` with `npm run build` and publishes only `public/`. The build creates 25 main URLs plus the views that remember a selected interest. Visitors can open or refresh each link directly.
 
 To change the availability shown to recruiters, edit [dist/settings.js](dist/settings.js). Set `available` to `false` to pause applications, or update `roles`, `work` and `relocation` to change the wording. The change goes live after a successful deployment from `main`.
 

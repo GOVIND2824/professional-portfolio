@@ -7,7 +7,9 @@ const check=html=>{
  n++;assert.ok(!(/undefined|\bNaN\b|\[object Object\]|\bTODO\b|\bLorem\b/.test(html)),html.slice(0,150));
  const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
- for(const [,path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+ for(const [,raw] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  const path=raw.startsWith('/demos#') ? raw.split('#')[0] : raw;
+  if(raw.startsWith('/demos#'))assert.ok(js('demos.html').includes('data-film="'+raw.split('#')[1]+'"'),raw);
   if(path.startsWith('#')){if(/^#[A-Z]/.test(path))assert.ok(shell.includes('id="'+path.slice(1)+'"'),path);else routes.add(path)}
   else if(path.startsWith("https:")||path.startsWith('mailto:'))external.add(path);
   else if(path==='/'||path==='/resume'||(/^\/[a-z0-9/-]+$/.test(path)&&!path.startsWith('//'))){
@@ -101,13 +103,34 @@ for(const denied of [true,false]){
 }
 const base=new URL(shell.match(/rel="canonical" href="([^"]+)"/)[1]).origin;
 const entries=fs.readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='404.html');
-assert.equal(entries.length,144);
+assert.equal(entries.length,145);
 const live=Boolean(context.window.profileSettings.email);
 assert.equal(js('enquiry.js').includes("const ENDPOINT = '';"),!live);
 const pictures=new Set(),canonical=new Set();
 const {paths:interests,slug:articles}=context.window.portfolio;
 for(const entry of entries){
  const html=js(entry);
+ if(entry==='demos.html'){
+   assert.ok(html.includes('rel="canonical" href="'+base+'/demos"'));
+   assert.ok(html.includes("media-src 'self'") && html.includes("script-src 'self'"));
+   assert.ok(html.includes('preload="none" controls playsinline'));
+   assert.ok(!html.includes('autoplay'));
+   const keys=Array.from(html.matchAll(/data-film="([a-z]+)"/g),match=>match[1]);
+   assert.equal(new Set(keys).size,6);
+   const demos=vm.runInNewContext(js('demos.js').split('const find =')[0]+'\ndemos');
+   assert.deepEqual(Array.from(demos,film=>film.id),keys);
+   for(const film of demos){
+     const root='public/films/'+film.id;
+     assert.equal(fs.readFileSync(root+'.mp4').toString('ascii',4,8),'ftyp');
+     assert.equal(fs.readFileSync(root+'.jpg').readUInt16BE(0),0xffd8);
+     assert.ok(html.includes('href="#'+film.id+'"'));
+     assert.equal(film.steps.length,3);
+     verifyFile(film.link.slice(1)+'.html');
+   }
+   verifyFile('demos.css');verifyFile('demos.js');
+   canonical.add(base+'/demos');
+   continue;
+ }
  assert.equal(html.includes("connect-src 'none'"),!live);
  assert.ok(!accented.test(html),entry);
  assert.ok(html.includes('>Resume</a>')&&html.includes('View resume, PDF in a new tab'));
@@ -131,7 +154,7 @@ for(const entry of entries){
  assert.ok(!/check-connection|diagnostic\.js|\/qa\.html|localhost/.test(html));
  pictures.add(card);
 }
-assert.equal(pictures.size,18);assert.equal(canonical.size,24);
+assert.equal(pictures.size,18);assert.equal(canonical.size,25);
 for(const url of canonical)assert.ok(js('sitemap.xml').includes('<loc>'+url+'</loc>'));
 if(live){
  assert.ok(fs.readFileSync('public/assets/Govind_Aggarwal_Resume.pdf').subarray(0,5).equals(Buffer.from('%PDF-')));

@@ -467,3 +467,4 @@ mark{color:var(--ink);background:var(--soft);border-bottom:2px solid var(--accen
   .film video{display:none}
   html[data-theme]{--ink:#17272d;--copy:#24373e;--sub:#354c5b;--teal:#005d65;--accent:#005d66;--well:#e7f1f3;--base:#fff;color-scheme:light}
 }
+.walkthrough-link{margin:0 0 1rem}

@@ -76,7 +76,7 @@ async function build(){
       .replaceAll(site+'/resume','/resume')
       .replace('<a href="/contact">Contact</a>','<a href="mailto:'+escape(owner)+'">Email</a>');
   }
-  const publicPaths=[];
+  const publicPaths=['/demos'];
   const pages=[];
   function page(route,title,description,card,canonical=route){
     const url=site+canonical, image=site+'/cards/'+card+'.jpg';

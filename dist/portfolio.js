@@ -599,6 +599,7 @@ function research(inProject=false){
       <${inProject?'h1':'h2'}>How can sensors share bandwidth more fairly?</${inProject?'h1':'h2'}>
       <p>I compared independent and cooperative transmission strategies in a simulated wireless sensor network. Cooperation raised Jain’s fairness index from 0.61 to 0.79 and reduced average buffer use by 8.6 percentage points. Throughput fell from 74.5 to 68.9 packets per second.</p>
       <p class="meta">Collaborative research · CHRIST University, Bengaluru</p>
+      ${external('/demos#portfolio','Watch the network walkthrough','plain project-source')}
     </div>
     <figure class="diagram">
       <div class="figure-title"><h3>Sharing a channel</h3>${segment(['Independent','Cooperative'],coop?1:0,'scheme','Transmission strategy')}</div>
@@ -614,7 +615,7 @@ function research(inProject=false){
 }
 function projects(){
   const first=featured().map(keyOf);
-  return `<div class="project-list">${sortedProjects().map((k,i)=>{
+  return `<p class="walkthrough-link">${external("/demos","Watch project walkthroughs")}</p><div class="project-list">${sortedProjects().map((k,i)=>{
     const alias=featured()[first.indexOf(k)]||k,p=work[alias];
     return `${i===3&&focusArea!=='all'?'<h2 class="more">More projects</h2>':''}<a data-project="${k}" href="${projectUrl(k)}">
       <img src="${picture(k,true)}" alt="" width="108" height="70">
@@ -628,7 +629,9 @@ function projectActions(k){
   if(!link) return '';
   const source={community:'Stackoverflow',portfolio:'santoryu-portfolio'}[k];
   const label=k==='community'?'Live demo':k==='portfolio'?'Visit Santoryu':'View on GitHub';
-  return external(link,label,'plain project-source')+
+  const film={energy:'cuesg',quality:'qualiflow',matcher:'matcher',community:'questions',portfolio:'santoryu'}[k];
+  return (film?external('/demos#'+film,'Watch video','plain project-source'):'')+
+    external(link,label,'plain project-source')+
     (source?external('https://github.com/GOVIND2824/'+source,'View on GitHub','plain project-source'):'');
 }
 function caseStudy(k){

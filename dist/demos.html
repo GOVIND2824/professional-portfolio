@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Project walkthroughs | Govind Aggarwal</title>
+  <meta name="description" content="Watch six short, captioned software demonstrations, from energy reporting and complaint review to web search and network research.">
+  <link rel="canonical" href="https://govind-aggarwal.pages.dev/demos">
+  <meta property="og:title" content="Project walkthroughs | Govind Aggarwal">
+  <meta property="og:description" content="Six short videos showing how my software works.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://govind-aggarwal.pages.dev/demos">
+  <meta property="og:image" content="https://govind-aggarwal.pages.dev/cards/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://govind-aggarwal.pages.dev/cards/profile.jpg">
+  <link rel="icon" href="/assets/ga.svg">
+  <script src="/start.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/demos.css">
+  <script defer src="/demos.js"></script>
+</head>
+<body>
+  <div class="cinema">
+    <header><a href="/" class="home-link"><img src="/assets/ga.svg" alt="" width="34" height="34">Govind Aggarwal</a>
+      <a href="/projects">All projects <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <div class="gallery-heading"><h1>Project walkthroughs</h1><p>Six short videos with on-screen captions</p></div>
+      <div class="screening">
+        <section aria-labelledby="film-title">
+          <div class="preview">
+            <video preload="none" controls playsinline width="1536" height="864" aria-labelledby="film-title" aria-describedby="summary"></video>
+            <button type="button" id="start-film" aria-label="Play video" hidden>
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9z"/></svg>
+            </button>
+          </div>
+          <div id="current" aria-live="polite" aria-atomic="true">
+            <h2 id="film-title">CUESG</h2>
+            <p id="summary">Follow a flagged energy reading from a building dashboard to a downloadable report.</p>
+          </div>
+          <div class="film-links">
+            <a id="study" href="/projects/cuesg">Case study</a>
+            <a id="source" href="https://github.com/GOVIND2824/cuesg">Source code <span aria-hidden="true">↗</span></a>
+            <a id="file" href="/films/cuesg.mp4" download>Download MP4</a>
+          </div>
+          <details id="transcript">
+            <summary>Read the walkthrough</summary>
+            <ol></ol><p id="note"></p>
+          </details>
+        </section>
+        <nav aria-label="Choose a walkthrough" class="playlist">
+          <a href="#cuesg" data-film="cuesg">
+            <img alt="" src="/films/cuesg.jpg" width="112" height="63">
+            <span><strong>CUESG</strong><small>Emissions reporting</small></span>
+            <time datetime="PT20S">0:20</time>
+          </a>
+          <a href="#questions" data-film="questions">
+            <img alt="" src="/films/questions.jpg" width="112" height="63">
+            <span><strong>Stack Overflow clone</strong><small>Search and answers</small></span>
+            <time datetime="PT15S">0:15</time>
+          </a>
+          <a href="#qualiflow" data-film="qualiflow">
+            <img alt="" src="/films/qualiflow.jpg" width="112" height="63">
+            <span><strong>QualiFlow AI</strong><small>Complaint review</small></span>
+            <time datetime="PT18S">0:18</time>
+          </a>
+          <a href="#santoryu" data-film="santoryu">
+            <img alt="" src="/films/santoryu.jpg" width="112" height="63">
+            <span><strong>Santoryu</strong><small>Portfolio navigation</small></span>
+            <time datetime="PT17S">0:17</time>
+          </a>
+          <a href="#matcher" data-film="matcher">
+            <img alt="" src="/films/matcher.jpg" width="112" height="63">
+            <span><strong>Resume matcher</strong><small>Evidence review</small></span>
+            <time datetime="PT17S">0:17</time>
+          </a>
+          <a href="#portfolio" data-film="portfolio">
+            <img alt="" src="/films/portfolio.jpg" width="112" height="63">
+            <span><strong>Professional portfolio</strong><small>Wireless networks</small></span>
+            <time datetime="PT18S">0:18</time>
+          </a>
+        </nav>
+      </div>
+      <noscript><p>Open an MP4 directly to watch without JavaScript.</p><ul>
+        <li><a href="/films/cuesg.mp4">CUESG</a></li>
+        <li><a href="/films/questions.mp4">Stack Overflow clone</a></li>
+        <li><a href="/films/qualiflow.mp4">QualiFlow AI</a></li>
+        <li><a href="/films/santoryu.mp4">Santoryu</a></li>
+        <li><a href="/films/matcher.mp4">Resume matcher</a></li>
+        <li><a href="/films/portfolio.mp4">Professional portfolio</a></li>
+      </ul></noscript>
+    </main>
+  </div>
+</body>
+</html>
