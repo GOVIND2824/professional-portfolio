@@ -1,4 +1,4 @@
-name: Test walkthrough playback
+name: Check published walkthrough playback
 on:
   push:
     branches: ['studio/project-films-6f05da2']
@@ -9,10 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 70a3d8c50ec5b0c0094d61eda491d832887ecc3d
-          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -20,15 +16,11 @@ jobs:
         run: |
           export CHROME="$(command -v google-chrome)"
           npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1
-          node scripts/serve.cjs > "$RUNNER_TEMP/preview.log" 2>&1 &
-          pid=$!
-          trap 'kill "$pid" || true' EXIT
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/demos -o /dev/null
           cat > "$RUNNER_TEMP/check/view.cjs" <<'END'
           const {chromium}=require('playwright-core');
           const assert=require('node:assert/strict');
           const defs=[["cuesg","CUESG","/projects/cuesg",20,"cuesg"],["questions","Stack Overflow clone","/projects/community-qa",15,"Stackoverflow"],["qualiflow","QualiFlow AI","/projects/qualiflow-ai",18,"QualiFlow-AI"],["santoryu","Santoryu","/projects/santoryu",17,"santoryu-portfolio"],["matcher","Resume matcher","/projects/resume-screener",17,"ai-resume-screener"],["portfolio","Professional portfolio","/projects/wireless-networks",18,"professional-portfolio"]];
-          const origin="http://127.0.0.1:8000";
+          const origin="https://govind-aggarwal.pages.dev";
           (async()=>{
             const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--mute-audio']});
             try {
@@ -36,15 +28,11 @@ jobs:
                 const context=await browser.newContext({viewport:{width,height}});
                 if(width===390)await context.addInitScript(()=>localStorage.setItem("govind.theme","dark"));
                 const page=await context.newPage(), errors=[];
-                page.setDefaultTimeout(8000);
+                page.setDefaultTimeout(16000);
                 page.on("pageerror",e=>errors.push(e.message));
                 page.on("response",r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
                 await page.goto(origin+'/demos#matcher');
                 await page.locator('#film-title').getByText('Resume matcher',{exact:true}).waitFor();
-                const showFrame = async () => {
-                  const data=await page.screenshot({type:'jpeg',quality:72,fullPage:true});
-                  if(width!==320){const base=data.toString("base64");for(let i=0;i<base.length;i+=4450) console.log('FRAME'+width+' '+base.slice(i,i+4450))}
-                };
                 for(const [id,title,link,seconds,repo] of defs){
                   await page.locator('[data-film="'+id+'"]').click();
                   await page.locator('#film-title').getByText(title,{exact:true}).waitFor();
@@ -64,7 +52,6 @@ jobs:
                   if(id==="cuesg"){
                     await page.waitForFunction(()=>Array.from(document.images).every(im=>im.naturalWidth>0));
                     await page.evaluate(()=>document.fonts.ready);
-                    await showFrame();
                   }
                   await page.locator('#start-film').click();
                   await page.waitForFunction(()=>document.querySelector('video').currentTime>.18);
